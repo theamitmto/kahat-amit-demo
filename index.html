@@ -1985,6 +1985,26 @@
                     </button>
                 </div>
 
+                <!-- Udhar Khata Multi-Business Mode Tabs (All | Kirana Store | Library | Coaching) -->
+                <div id="udhar-business-mode-bar" class="p-1.5 rounded-2xl bg-neutral-100/90 dark:bg-neutral-900/90 border border-neutral-200/80 dark:border-neutral-800 grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-5 text-xs">
+                    <button type="button" id="udhar-mode-tab-all" onclick="NeoKhataUdharModesAddon.setMode('all')" class="py-2.5 px-3 rounded-xl font-black flex items-center justify-center gap-1.5 bg-primary-600 text-white shadow-sm transition">
+                        <i class="fa-solid fa-layer-group"></i> <span>All</span>
+                    </button>
+                    <button type="button" id="udhar-mode-tab-kirana" onclick="NeoKhataUdharModesAddon.setMode('kirana')" class="py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-1.5 text-neutral-600 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-800 transition">
+                        <i class="fa-solid fa-store text-rose-500"></i> <span>Kirana Store</span>
+                    </button>
+                    <button type="button" id="udhar-mode-tab-library" onclick="NeoKhataUdharModesAddon.setMode('library')" class="py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-1.5 text-neutral-600 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-800 transition">
+                        <i class="fa-solid fa-book-bookmark text-indigo-500"></i> <span>Library</span>
+                    </button>
+                    <button type="button" id="udhar-mode-tab-coaching" onclick="NeoKhataUdharModesAddon.setMode('coaching')" class="py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-1.5 text-neutral-600 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-800 transition">
+                        <i class="fa-solid fa-chalkboard-user text-amber-500"></i> <span>Coaching</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Container for Unified All / Library / Coaching & Smart Advance Reminders -->
+                <div id="udhar-specialized-modes-container" class="mb-6 space-y-5"></div>
+
+                <div id="udhar-kirana-workspace-wrapper">
                 <!-- Summary KPI Cards -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                     <div class="p-4 rounded-2xl bg-error-100/50 dark:bg-error-700/20 border border-error-500/25">
@@ -2154,6 +2174,7 @@
                             </div>
                         </div>
                     </div>
+                </div>
                 </div>
                 <div id="admob-slot-udhar" class="hidden rounded-3xl overflow-hidden text-center mt-4"></div>
             </div>
@@ -9847,7 +9868,7 @@
                     const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
                     const pdfWidth = pdf.internal.pageSize.getWidth();
                     const pdfHeight = pdf.internal.pageSize.getHeight();
-                    const ROWS_PER_PAGE = 15;
+                    const ROWS_PER_PAGE = 10;
                     const pageChunks = [];
                     for (let i = 0; i < list.length; i += ROWS_PER_PAGE) {
                         pageChunks.push(list.slice(i, i + ROWS_PER_PAGE));
@@ -10110,7 +10131,7 @@
                     const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
                     const pdfWidth = pdf.internal.pageSize.getWidth();
                     const pdfHeight = pdf.internal.pageSize.getHeight();
-                    const ROWS_PER_PAGE = 15;
+                    const ROWS_PER_PAGE = 10;
                     const pageChunks = [];
                     for (let i = 0; i < list.length; i += ROWS_PER_PAGE) {
                         pageChunks.push(list.slice(i, i + ROWS_PER_PAGE));
@@ -10349,7 +10370,7 @@
                     const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
                     const pdfWidth = pdf.internal.pageSize.getWidth();
                     const pdfHeight = pdf.internal.pageSize.getHeight();
-                    const ROWS_PER_PAGE = 15;
+                    const ROWS_PER_PAGE = 10;
                     const pageChunks = [];
                     for (let i = 0; i < list.length; i += ROWS_PER_PAGE) {
                         pageChunks.push(list.slice(i, i + ROWS_PER_PAGE));
@@ -12916,8 +12937,8 @@
             }
             return {
                 id: 'female',
-                nameHi: 'काव्या (Kavya)',
-                nameEn: 'Kavya',
+                nameHi: 'आकांक्षा (Akanksha)',
+                nameEn: 'Akanksha',
                 roleHi: 'फीमेल फाइनेंशियल एडवाइज़र',
                 roleEn: 'Female Financial Advisor',
                 icon: 'fa-user-graduate',
@@ -12950,7 +12971,7 @@
                             ? `${p.nameEn} se Hinglish mein poochein ya likhein: "₹200 Food add karo"...`
                             : `Ask ${p.nameEn} in English or type: "Add ₹200 Food expense"...`);
                 }
-                showToast(kfAiSelectedPersona === 'male' ? 'Switched to Amit (Male Voice)' : 'Switched to Kavya (Female Voice)');
+                showToast(kfAiSelectedPersona === 'male' ? 'Switched to Amit (Male Voice)' : 'Switched to Akanksha (Female Voice)');
             }
         }
 
@@ -13255,7 +13276,7 @@
             const isMale = kfAiSelectedPersona === 'male';
             const introLine = isMale
                 ? `नमस्ते **${getPrimaryUserName()} जी**! 👋 मैं **अमित (Amit)** बोल रहा हूँ — आपका पर्सनल **NeoKhata AI Advisor**।`
-                : `नमस्ते **${getPrimaryUserName()} जी**! 👋 मैं **काव्या (Kavya)** बोल रही हूँ — आपकी पर्सनल **NeoKhata AI Advisor**।`;
+                : `नमस्ते **${getPrimaryUserName()} जी**! 👋 मैं **आकांक्षा (Akanksha)** बोल रही हूँ — आपकी पर्सनल **NeoKhata AI Advisor**।`;
 
             box.innerHTML = `
                 <div class="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-3.5 max-w-[94%]">
@@ -13276,7 +13297,7 @@
                             <button type="button" onclick="setKhataFlowAiPersona('female')" class="p-2.5 rounded-xl border text-left transition flex items-center gap-2 ${!isMale ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 border-neutral-200 dark:border-neutral-700'}">
                                 <span class="w-7 h-7 rounded-lg ${!isMale ? 'bg-white/20' : 'bg-rose-500/10 text-rose-600'} flex items-center justify-center text-xs flex-shrink-0"><i class="fa-solid fa-user-graduate"></i></span>
                                 <div class="min-w-0">
-                                    <div class="text-xs font-black truncate">काव्या (Kavya)</div>
+                                    <div class="text-xs font-black truncate">आकांक्षा (Akanksha)</div>
                                     <div class="text-[9px] opacity-80 truncate">Female Voice</div>
                                 </div>
                             </button>
@@ -13552,7 +13573,7 @@
             const userName = getPrimaryUserName();
             let text = String(replyText || '').trim();
 
-            const hasIntro = /अमित|काव्या|amit|kavya/i.test(text.slice(0, 140));
+            const hasIntro = /अमित|आकांक्षा|amit|akanksha/i.test(text.slice(0, 140));
             const hasSignoff = /neokhata ai team|neo khata ai team|khataflow ai team|thank you|धन्यवाद/i.test(text.slice(-140));
 
             if (!hasIntro) {
@@ -21487,6 +21508,1028 @@ ${JSON.stringify(liveSnapshot)}`;
             if (_hubFriendCodeTicker) clearInterval(_hubFriendCodeTicker);
             _hubFriendCodeTicker = setInterval(updateTimedFriendCodeUi, 1000);
         }
+
+        // ================= UDHAR KHATA MULTI-BUSINESS MODES (ALL | KIRANA | LIBRARY | COACHING) & SMART REMINDER ENGINE =================
+        const NeoKhataUdharModesAddon = (() => {
+            let activeMode = 'all'; // 'all' | 'kirana' | 'library' | 'coaching'
+            let editingLibraryId = '';
+            let editingCoachingId = '';
+
+            function ensureData() {
+                if (!appState || typeof appState !== 'object') return { librarySettings: {}, libraryStudents: [], coachingSettings: {}, coachingStudents: [] };
+                if (!appState.librarySettings || typeof appState.librarySettings !== 'object') {
+                    appState.librarySettings = { reservedPrice: 800, unreservedPrice: 500, cycleDays: 30 };
+                }
+                if (!Array.isArray(appState.libraryStudents)) appState.libraryStudents = [];
+                if (!appState.coachingSettings || typeof appState.coachingSettings !== 'object') {
+                    appState.coachingSettings = { fixedFee: 1200, defaultBatch: 'Morning Batch', cycleDays: 30 };
+                }
+                if (!Array.isArray(appState.coachingStudents)) appState.coachingStudents = [];
+                return appState;
+            }
+
+            function addDaysIso(baseDateStr, daysToAdd = 30) {
+                try {
+                    const clean = (baseDateStr || '').trim() || new Date().toISOString().split('T')[0];
+                    const d = new Date(`${clean}T12:00:00`);
+                    if (isNaN(d.getTime())) return new Date(Date.now() + daysToAdd * 86400000).toISOString().split('T')[0];
+                    d.setDate(d.getDate() + Math.max(1, Number(daysToAdd) || 30));
+                    return d.toISOString().split('T')[0];
+                } catch (e) {
+                    return new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
+                }
+            }
+
+            function computeUrgencyMeta(dueDateStr, pendingAmt) {
+                const due = Math.max(0, Number(pendingAmt) || 0);
+                if (due <= 0) {
+                    return { rankTier: 9, badge: 'Settled', badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', timeText: 'Paid', diffMs: Infinity, isAdvanceAlert: false };
+                }
+                const targetStr = (dueDateStr || '').trim() || new Date().toISOString().split('T')[0];
+                const dueTs = new Date(`${targetStr}T23:59:59`).getTime();
+                const now = Date.now();
+                const diffMs = isNaN(dueTs) ? 0 : (dueTs - now);
+                const hoursLeft = diffMs / 3600000;
+                const daysLeft = Math.ceil(diffMs / 86400000);
+
+                if (diffMs < 0) {
+                    const overdueDays = Math.max(1, Math.abs(Math.floor(diffMs / 86400000)));
+                    return { rankTier: 1, badge: 'Overdue', badgeClass: 'bg-rose-600 text-white', timeText: `${overdueDays}d Overdue`, diffMs, isAdvanceAlert: true };
+                }
+                if (hoursLeft <= 24) {
+                    return { rankTier: 2, badge: 'Due Today', badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30', timeText: `${Math.max(1, Math.ceil(hoursLeft))}h left`, diffMs, isAdvanceAlert: true };
+                }
+                if (hoursLeft <= 48) {
+                    return { rankTier: 3, badge: '48h Alert', badgeClass: 'bg-amber-500 text-white', timeText: `${Math.ceil(hoursLeft)}h left (2d)`, diffMs, isAdvanceAlert: true };
+                }
+                if (daysLeft <= 7) {
+                    return { rankTier: 4, badge: '7d Reminder', badgeClass: 'bg-indigo-600 text-white', timeText: `${daysLeft}d left`, diffMs, isAdvanceAlert: true };
+                }
+                return { rankTier: 5, badge: 'Upcoming', badgeClass: 'bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300', timeText: `${daysLeft}d left`, diffMs, isAdvanceAlert: false };
+            }
+
+            function collectAllPendingReminders(filterMode = 'all') {
+                const st = ensureData();
+                const list = [];
+
+                if (filterMode === 'all' || filterMode === 'kirana') {
+                    (st.udharCustomers || []).forEach(c => {
+                        const bal = typeof getUdharCustomerBalance === 'function' ? getUdharCustomerBalance(c) : { net: 0 };
+                        const due = Math.max(0, Number(bal.net) || 0);
+                        if (due > 0) {
+                            const dueDate = c.dueDate || new Date().toISOString().split('T')[0];
+                            const urg = computeUrgencyMeta(dueDate, due);
+                            list.push({
+                                id: c.id,
+                                mode: 'kirana',
+                                modeLabel: 'Kirana Store',
+                                modeBadgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
+                                name: c.name || 'Customer',
+                                phone: extractCleanPhone(c.phone || ''),
+                                info: c.address ? c.address : 'Shop Credit Account',
+                                dueAmount: due,
+                                dueDate,
+                                urg
+                            });
+                        }
+                    });
+                }
+
+                if (filterMode === 'all' || filterMode === 'library') {
+                    (st.libraryStudents || []).forEach(s => {
+                        const fee = Math.max(0, Number(s.feeAmount) || 0);
+                        const paid = Math.max(0, Number(s.paidAmount) || 0);
+                        const due = Math.max(0, fee - paid);
+                        if (due > 0) {
+                            const dueDate = s.dueDate || addDaysIso(s.joiningDate, st.librarySettings.cycleDays || 30);
+                            const urg = computeUrgencyMeta(dueDate, due);
+                            list.push({
+                                id: s.id,
+                                mode: 'library',
+                                modeLabel: 'Library',
+                                modeBadgeClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300',
+                                name: s.name || 'Student',
+                                phone: extractCleanPhone(s.phone || ''),
+                                info: `${s.seatType === 'Unreserved' ? 'Unreserved' : 'Reserved'}${s.seatNo ? ` • Seat ${s.seatNo}` : ''}`,
+                                dueAmount: due,
+                                dueDate,
+                                urg
+                            });
+                        }
+                    });
+                }
+
+                if (filterMode === 'all' || filterMode === 'coaching') {
+                    (st.coachingStudents || []).forEach(s => {
+                        const fee = Math.max(0, Number(s.feeAmount) || 0);
+                        const paid = Math.max(0, Number(s.paidAmount) || 0);
+                        const due = Math.max(0, fee - paid);
+                        if (due > 0) {
+                            const dueDate = s.dueDate || addDaysIso(s.joiningDate, st.coachingSettings.cycleDays || 30);
+                            const urg = computeUrgencyMeta(dueDate, due);
+                            list.push({
+                                id: s.id,
+                                mode: 'coaching',
+                                modeLabel: 'Coaching',
+                                modeBadgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+                                name: s.name || 'Student',
+                                phone: extractCleanPhone(s.phone || ''),
+                                info: s.batch || 'Regular Batch',
+                                dueAmount: due,
+                                dueDate,
+                                urg
+                            });
+                        }
+                    });
+                }
+
+                return list.sort((a, b) => {
+                    if (a.dueDate !== b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+                    return a.urg.diffMs - b.urg.diffMs;
+                });
+            }
+
+            function setMode(mode) {
+                activeMode = ['all', 'kirana', 'library', 'coaching'].includes(mode) ? mode : 'all';
+                ['all', 'kirana', 'library', 'coaching'].forEach(m => {
+                    const btn = document.getElementById(`udhar-mode-tab-${m}`);
+                    if (!btn) return;
+                    const isAct = m === activeMode;
+                    btn.className = isAct
+                        ? 'py-2.5 px-3 rounded-xl font-black flex items-center justify-center gap-1.5 bg-primary-600 text-white shadow-sm transition'
+                        : 'py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-1.5 text-neutral-600 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-800 transition';
+                });
+                const kiranaWrap = document.getElementById('udhar-kirana-workspace-wrapper');
+                if (kiranaWrap) {
+                    kiranaWrap.classList.toggle('hidden', activeMode === 'library' || activeMode === 'coaching');
+                }
+                render();
+            }
+
+            function saveLibraryPresets(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                const st = ensureData();
+                st.librarySettings.reservedPrice = Math.max(0, parseFloat(document.getElementById('lib-preset-reserved')?.value) || 0);
+                st.librarySettings.unreservedPrice = Math.max(0, parseFloat(document.getElementById('lib-preset-unreserved')?.value) || 0);
+                st.librarySettings.cycleDays = Math.max(1, parseInt(document.getElementById('lib-preset-cycle')?.value, 10) || 30);
+                saveState();
+                onLibraryFormInputChange();
+                render();
+                showToast(`Library seat rates saved (Reserved: ₹${st.librarySettings.reservedPrice}, Unreserved: ₹${st.librarySettings.unreservedPrice})`);
+            }
+
+            function onLibraryFormInputChange() {
+                const st = ensureData();
+                const seatType = document.getElementById('lib-stu-seattype')?.value || 'Reserved';
+                const joinDate = document.getElementById('lib-stu-joining')?.value || new Date().toISOString().split('T')[0];
+                const feeInp = document.getElementById('lib-stu-fee');
+                const dueInp = document.getElementById('lib-stu-duedate');
+                if (feeInp && !editingLibraryId) {
+                    feeInp.value = seatType === 'Unreserved' ? st.librarySettings.unreservedPrice : st.librarySettings.reservedPrice;
+                }
+                if (dueInp && !editingLibraryId) {
+                    dueInp.value = addDaysIso(joinDate, st.librarySettings.cycleDays || 30);
+                }
+            }
+
+            function saveLibraryStudent(e) {
+                e.preventDefault();
+                const st = ensureData();
+                const name = (document.getElementById('lib-stu-name')?.value || '').trim();
+                const phone = extractCleanPhone(document.getElementById('lib-stu-phone')?.value || '');
+                const seatNo = (document.getElementById('lib-stu-seatno')?.value || '').trim();
+                const seatType = document.getElementById('lib-stu-seattype')?.value || 'Reserved';
+                const joiningDate = document.getElementById('lib-stu-joining')?.value || new Date().toISOString().split('T')[0];
+                const feeAmount = Math.max(0, parseFloat(document.getElementById('lib-stu-fee')?.value) || 0);
+                const paidAmount = Math.max(0, parseFloat(document.getElementById('lib-stu-paid')?.value) || 0);
+                const dueDate = document.getElementById('lib-stu-duedate')?.value || addDaysIso(joiningDate, st.librarySettings.cycleDays || 30);
+                const note = (document.getElementById('lib-stu-note')?.value || '').trim();
+                if (!name) return;
+
+                if (editingLibraryId) {
+                    const idx = st.libraryStudents.findIndex(x => x.id === editingLibraryId);
+                    if (idx >= 0) {
+                        st.libraryStudents[idx] = { ...st.libraryStudents[idx], name, phone, seatNo, seatType, joiningDate, feeAmount, paidAmount, dueDate, note };
+                    }
+                    editingLibraryId = '';
+                } else {
+                    const newId = `libstu_${Date.now()}`;
+                    st.libraryStudents.unshift({ id: newId, name, phone, seatNo, seatType, joiningDate, feeAmount, paidAmount, dueDate, note });
+                    if (paidAmount > 0 && typeof logUnifiedAutoHistoryEntry === 'function') {
+                        logUnifiedAutoHistoryEntry({
+                            section: 'udhar',
+                            type: 'income',
+                            amount: paidAmount,
+                            category: 'Education',
+                            mode: 'UPI',
+                            sourceRefId: newId,
+                            note: `[Library Fee - ${name}] ${seatType}${seatNo ? ` (${seatNo})` : ''}`,
+                            dedupeKey: `lib_fee_${newId}`,
+                            notifyOnDuplicate: false,
+                            silentSuccess: true
+                        });
+                    }
+                }
+                saveState();
+                render();
+                showToast(`Library student "${name}" saved!`);
+            }
+
+            function editLibraryStudent(id) {
+                const st = ensureData();
+                const item = st.libraryStudents.find(x => x.id === id);
+                if (!item) return;
+                editingLibraryId = id;
+                render();
+                document.getElementById('lib-stu-name').value = item.name || '';
+                document.getElementById('lib-stu-phone').value = item.phone || '';
+                document.getElementById('lib-stu-seatno').value = item.seatNo || '';
+                document.getElementById('lib-stu-seattype').value = item.seatType || 'Reserved';
+                document.getElementById('lib-stu-joining').value = item.joiningDate || '';
+                document.getElementById('lib-stu-fee').value = item.feeAmount ?? 0;
+                document.getElementById('lib-stu-paid').value = item.paidAmount ?? 0;
+                document.getElementById('lib-stu-duedate').value = item.dueDate || '';
+                document.getElementById('lib-stu-note').value = item.note || '';
+            }
+
+            function deleteLibraryStudent(id) {
+                const st = ensureData();
+                st.libraryStudents = st.libraryStudents.filter(x => x.id !== id);
+                if (editingLibraryId === id) editingLibraryId = '';
+                saveState();
+                render();
+                showToast('Library student removed');
+            }
+
+            function markLibraryStudentPaid(id) {
+                const st = ensureData();
+                const s = st.libraryStudents.find(x => x.id === id);
+                if (!s) return;
+                const due = Math.max(0, (Number(s.feeAmount) || 0) - (Number(s.paidAmount) || 0));
+                if (due <= 0) { showToast('Library fee is already paid!'); return; }
+                s.paidAmount = Number(s.feeAmount) || 0;
+                s.dueDate = addDaysIso(s.dueDate || new Date().toISOString().split('T')[0], st.librarySettings.cycleDays || 30);
+                if (typeof logUnifiedAutoHistoryEntry === 'function') {
+                    logUnifiedAutoHistoryEntry({
+                        section: 'udhar',
+                        type: 'income',
+                        amount: due,
+                        category: 'Education',
+                        mode: 'UPI',
+                        note: `[Library Renewal Paid - ${s.name}] ${s.seatType}`,
+                        dedupeKey: `lib_paid_${s.id}_${Date.now()}`,
+                        notifyOnDuplicate: false,
+                        silentSuccess: true
+                    });
+                }
+                saveState();
+                render();
+                showToast(`Collected ₹${due.toLocaleString('en-IN')} from ${s.name} • Next due: ${s.dueDate}`);
+            }
+
+            function saveCoachingPresets(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                const st = ensureData();
+                st.coachingSettings.fixedFee = Math.max(0, parseFloat(document.getElementById('coach-preset-fee')?.value) || 0);
+                st.coachingSettings.defaultBatch = (document.getElementById('coach-preset-batch')?.value || '').trim() || 'Regular Batch';
+                st.coachingSettings.cycleDays = Math.max(1, parseInt(document.getElementById('coach-preset-cycle')?.value, 10) || 30);
+                saveState();
+                onCoachingFormInputChange();
+                render();
+                showToast(`Coaching fixed fee saved (₹${st.coachingSettings.fixedFee})`);
+            }
+
+            function onCoachingFormInputChange() {
+                const st = ensureData();
+                const joinDate = document.getElementById('coach-stu-joining')?.value || new Date().toISOString().split('T')[0];
+                const feeInp = document.getElementById('coach-stu-fee');
+                const batchInp = document.getElementById('coach-stu-batch');
+                const dueInp = document.getElementById('coach-stu-duedate');
+                if (feeInp && !editingCoachingId) feeInp.value = st.coachingSettings.fixedFee;
+                if (batchInp && !editingCoachingId && !batchInp.value) batchInp.value = st.coachingSettings.defaultBatch || '';
+                if (dueInp && !editingCoachingId) dueInp.value = addDaysIso(joinDate, st.coachingSettings.cycleDays || 30);
+            }
+
+            function saveCoachingStudent(e) {
+                e.preventDefault();
+                const st = ensureData();
+                const name = (document.getElementById('coach-stu-name')?.value || '').trim();
+                const phone = extractCleanPhone(document.getElementById('coach-stu-phone')?.value || '');
+                const batch = (document.getElementById('coach-stu-batch')?.value || '').trim() || st.coachingSettings.defaultBatch || 'Regular Batch';
+                const joiningDate = document.getElementById('coach-stu-joining')?.value || new Date().toISOString().split('T')[0];
+                const feeAmount = Math.max(0, parseFloat(document.getElementById('coach-stu-fee')?.value) || 0);
+                const paidAmount = Math.max(0, parseFloat(document.getElementById('coach-stu-paid')?.value) || 0);
+                const dueDate = document.getElementById('coach-stu-duedate')?.value || addDaysIso(joiningDate, st.coachingSettings.cycleDays || 30);
+                const note = (document.getElementById('coach-stu-note')?.value || '').trim();
+                if (!name) return;
+
+                if (editingCoachingId) {
+                    const idx = st.coachingStudents.findIndex(x => x.id === editingCoachingId);
+                    if (idx >= 0) {
+                        st.coachingStudents[idx] = { ...st.coachingStudents[idx], name, phone, batch, joiningDate, feeAmount, paidAmount, dueDate, note };
+                    }
+                    editingCoachingId = '';
+                } else {
+                    const newId = `coachstu_${Date.now()}`;
+                    st.coachingStudents.unshift({ id: newId, name, phone, batch, joiningDate, feeAmount, paidAmount, dueDate, note });
+                    if (paidAmount > 0 && typeof logUnifiedAutoHistoryEntry === 'function') {
+                        logUnifiedAutoHistoryEntry({
+                            section: 'udhar',
+                            type: 'income',
+                            amount: paidAmount,
+                            category: 'Education',
+                            mode: 'UPI',
+                            sourceRefId: newId,
+                            note: `[Coaching Fee - ${name}] ${batch}`,
+                            dedupeKey: `coach_fee_${newId}`,
+                            notifyOnDuplicate: false,
+                            silentSuccess: true
+                        });
+                    }
+                }
+                saveState();
+                render();
+                showToast(`Coaching student "${name}" saved!`);
+            }
+
+            function editCoachingStudent(id) {
+                const st = ensureData();
+                const item = st.coachingStudents.find(x => x.id === id);
+                if (!item) return;
+                editingCoachingId = id;
+                render();
+                document.getElementById('coach-stu-name').value = item.name || '';
+                document.getElementById('coach-stu-phone').value = item.phone || '';
+                document.getElementById('coach-stu-batch').value = item.batch || '';
+                document.getElementById('coach-stu-joining').value = item.joiningDate || '';
+                document.getElementById('coach-stu-fee').value = item.feeAmount ?? 0;
+                document.getElementById('coach-stu-paid').value = item.paidAmount ?? 0;
+                document.getElementById('coach-stu-duedate').value = item.dueDate || '';
+                document.getElementById('coach-stu-note').value = item.note || '';
+            }
+
+            function deleteCoachingStudent(id) {
+                const st = ensureData();
+                st.coachingStudents = st.coachingStudents.filter(x => x.id !== id);
+                if (editingCoachingId === id) editingCoachingId = '';
+                saveState();
+                render();
+                showToast('Coaching student removed');
+            }
+
+            function markCoachingStudentPaid(id) {
+                const st = ensureData();
+                const s = st.coachingStudents.find(x => x.id === id);
+                if (!s) return;
+                const due = Math.max(0, (Number(s.feeAmount) || 0) - (Number(s.paidAmount) || 0));
+                if (due <= 0) { showToast('Coaching fee is already paid!'); return; }
+                s.paidAmount = Number(s.feeAmount) || 0;
+                s.dueDate = addDaysIso(s.dueDate || new Date().toISOString().split('T')[0], st.coachingSettings.cycleDays || 30);
+                if (typeof logUnifiedAutoHistoryEntry === 'function') {
+                    logUnifiedAutoHistoryEntry({
+                        section: 'udhar',
+                        type: 'income',
+                        amount: due,
+                        category: 'Education',
+                        mode: 'UPI',
+                        note: `[Coaching Fee Paid - ${s.name}] ${s.batch}`,
+                        dedupeKey: `coach_paid_${s.id}_${Date.now()}`,
+                        notifyOnDuplicate: false,
+                        silentSuccess: true
+                    });
+                }
+                saveState();
+                render();
+                showToast(`Collected ₹${due.toLocaleString('en-IN')} from ${s.name} • Next due: ${s.dueDate}`);
+            }
+
+            function sendReminderWhatsApp(mode, id) {
+                const all = collectAllPendingReminders('all');
+                const item = all.find(x => x.mode === mode && x.id === id);
+                if (!item) return;
+                const msg = `Namaste ${item.name}, NeoKhata Payment Reminder (${item.modeLabel} - ${item.info}): Your pending fee/due of ₹${item.dueAmount.toLocaleString('en-IN')} is due on ${item.dueDate} (${item.urg.timeText}). Please pay on time. Thank you!`;
+                const ph = item.phone ? `91${item.phone}` : '';
+                window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            }
+
+            function markReminderPaid(mode, id) {
+                if (mode === 'library') {
+                    markLibraryStudentPaid(id);
+                } else if (mode === 'coaching') {
+                    markCoachingStudentPaid(id);
+                } else {
+                    selectedUdharCustomerId = id;
+                    if (typeof quickSettleUdharCustomer === 'function') quickSettleUdharCustomer();
+                }
+            }
+
+            async function exportViewPdf(exportScope = activeMode) {
+                try {
+                    const st = ensureData();
+                    let title = 'UDHAR KHATA — UNIFIED STATEMENT (ALL MODES)';
+                    let subScope = 'Combined Kirana Store, Library & Coaching Ledger';
+                    let rows = [];
+                    let totalFee = 0, totalPaid = 0, totalDue = 0;
+
+                    if (exportScope === 'reminders') {
+                        const rems = collectAllPendingReminders(activeMode);
+                        if (rems.length === 0) { showToast('No pending reminders to export PDF', 'error'); return; }
+                        title = `UPCOMING PAYMENT REMINDERS (${activeMode.toUpperCase()})`;
+                        subScope = 'Priority Sorted by Earliest Due Date (7-Day & 48-Hour Alerts)';
+                        rems.forEach((r, idx) => {
+                            totalDue += r.dueAmount;
+                            rows.push({
+                                sr: idx + 1,
+                                date: r.dueDate,
+                                section: r.modeLabel,
+                                category: r.urg.badge,
+                                desc: `${r.name}${r.phone ? ` (+91 ${r.phone})` : ''} • ${r.info}`,
+                                mode: r.urg.timeText,
+                                amount: r.dueAmount
+                            });
+                        });
+                    } else if (exportScope === 'library') {
+                        if (st.libraryStudents.length === 0) { showToast('No library records to export PDF', 'error'); return; }
+                        title = 'LIBRARY MANAGEMENT — STUDENT & SEAT FEE STATEMENT';
+                        subScope = `Reserved: ₹${st.librarySettings.reservedPrice} | Unreserved: ₹${st.librarySettings.unreservedPrice}`;
+                        st.libraryStudents.forEach((s, idx) => {
+                            const fee = Number(s.feeAmount) || 0;
+                            const paid = Number(s.paidAmount) || 0;
+                            const due = Math.max(0, fee - paid);
+                            totalFee += fee; totalPaid += paid; totalDue += due;
+                            rows.push({
+                                sr: idx + 1,
+                                date: s.dueDate || s.joiningDate || '-',
+                                section: 'Library',
+                                category: s.seatType || 'Reserved',
+                                desc: `${s.name}${s.seatNo ? ` (Seat ${s.seatNo})` : ''} • Join: ${s.joiningDate || '-'}`,
+                                mode: `Paid ₹${paid}`,
+                                amount: due > 0 ? due : paid
+                            });
+                        });
+                    } else if (exportScope === 'coaching') {
+                        if (st.coachingStudents.length === 0) { showToast('No coaching records to export PDF', 'error'); return; }
+                        title = 'COACHING & TEACHER FEE — STUDENT STATEMENT';
+                        subScope = `Fixed Plan Fee: ₹${st.coachingSettings.fixedFee} • Batch: ${st.coachingSettings.defaultBatch}`;
+                        st.coachingStudents.forEach((s, idx) => {
+                            const fee = Number(s.feeAmount) || 0;
+                            const paid = Number(s.paidAmount) || 0;
+                            const due = Math.max(0, fee - paid);
+                            totalFee += fee; totalPaid += paid; totalDue += due;
+                            rows.push({
+                                sr: idx + 1,
+                                date: s.dueDate || s.joiningDate || '-',
+                                section: 'Coaching',
+                                category: s.batch || 'Batch',
+                                desc: `${s.name}${s.phone ? ` (+91 ${s.phone})` : ''} • Join: ${s.joiningDate || '-'}`,
+                                mode: `Paid ₹${paid}`,
+                                amount: due > 0 ? due : paid
+                            });
+                        });
+                    } else {
+                        // Combined ALL view
+                        (st.udharCustomers || []).forEach(c => {
+                            const { gave, got, net } = getUdharCustomerBalance(c);
+                            totalFee += gave; totalPaid += got; if (net > 0) totalDue += net;
+                            rows.push({
+                                sr: rows.length + 1,
+                                date: c.dueDate || '-',
+                                section: 'Kirana Store',
+                                category: net > 0 ? 'Due' : 'Settled',
+                                desc: `${c.name}${c.phone ? ` (+91 ${c.phone})` : ''}`,
+                                mode: `Got ₹${got}`,
+                                amount: Math.abs(net)
+                            });
+                        });
+                        (st.libraryStudents || []).forEach(s => {
+                            const fee = Number(s.feeAmount) || 0;
+                            const paid = Number(s.paidAmount) || 0;
+                            const due = Math.max(0, fee - paid);
+                            totalFee += fee; totalPaid += paid; totalDue += due;
+                            rows.push({
+                                sr: rows.length + 1,
+                                date: s.dueDate || s.joiningDate || '-',
+                                section: 'Library',
+                                category: s.seatType || 'Seat',
+                                desc: `${s.name}${s.seatNo ? ` (Seat ${s.seatNo})` : ''}`,
+                                mode: `Paid ₹${paid}`,
+                                amount: due > 0 ? due : paid
+                            });
+                        });
+                        (st.coachingStudents || []).forEach(s => {
+                            const fee = Number(s.feeAmount) || 0;
+                            const paid = Number(s.paidAmount) || 0;
+                            const due = Math.max(0, fee - paid);
+                            totalFee += fee; totalPaid += paid; totalDue += due;
+                            rows.push({
+                                sr: rows.length + 1,
+                                date: s.dueDate || s.joiningDate || '-',
+                                section: 'Coaching',
+                                category: s.batch || 'Batch',
+                                desc: `${s.name}`,
+                                mode: `Paid ₹${paid}`,
+                                amount: due > 0 ? due : paid
+                            });
+                        });
+                        if (rows.length === 0) { showToast('No records to export PDF', 'error'); return; }
+                    }
+
+                    const docId = `UDH-${Math.floor(100000 + Math.random() * 900000)}`;
+                    const pillBadge = document.getElementById('statement-pill-badge');
+                    if (pillBadge) pillBadge.textContent = title;
+                    document.getElementById('statement-doc-no').textContent = docId;
+                    document.getElementById('statement-gen-date').textContent = `Generated: ${new Date().toLocaleDateString('en-IN')}`;
+                    document.getElementById('statement-user-name').textContent = getPrimaryUserName();
+                    document.getElementById('statement-user-phone').textContent = appState.userProfile?.phone ? `+91 ${appState.userProfile.phone}` : '';
+                    document.getElementById('statement-scope-tag').textContent = subScope;
+                    document.getElementById('statement-records-count').textContent = `${rows.length} Records (10/Page)`;
+                    document.getElementById('stmt-kpi-income-lbl').textContent = 'Total Billed / Fee';
+                    document.getElementById('stmt-kpi-expense-lbl').textContent = 'Total Paid / Jama';
+                    document.getElementById('stmt-kpi-balance-lbl').textContent = 'Pending Balance Due';
+                    document.getElementById('stmt-kpi-income').textContent = `₹${totalFee.toLocaleString('en-IN')}`;
+                    document.getElementById('stmt-kpi-expense').textContent = `₹${totalPaid.toLocaleString('en-IN')}`;
+                    document.getElementById('stmt-kpi-balance').textContent = `₹${totalDue.toLocaleString('en-IN')}`;
+                    document.getElementById('statement-grand-total').textContent = `₹${totalDue.toLocaleString('en-IN')}`;
+                    setStatementFooterMode({ showQr: totalDue > 0, qrAmount: totalDue, qrPayeeName: getPrimaryUserName(), grandTotalLabel: 'Total Pending Due' });
+
+                    runWithLiveRewardedAd(async () => {
+                        showLiveProcessOverlay({
+                            badge: 'Udhar Mode PDF',
+                            title: 'Generating 10-Items/Page PDF...',
+                            subtitle: 'कृपया प्रतीक्षा करें, आपकी रिपोर्ट PDF तैयार की जा रही है...',
+                            step: 'Paginating records (10 items per A4 page)...',
+                            progress: 35,
+                            iconClass: 'fa-solid fa-file-pdf fa-bounce'
+                        });
+                        try {
+                            await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+                            await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+                            const slipEl = document.getElementById('history-statement-slip');
+                            const tbodyEl = document.getElementById('statement-items-body');
+                            const footerPageEl = document.getElementById('statement-page-footer-num');
+                            if (!slipEl || !tbodyEl) return;
+
+                            const parentContainer = slipEl.parentElement;
+                            const origParentStyle = parentContainer ? parentContainer.getAttribute('style') : '';
+                            if (parentContainer) {
+                                parentContainer.style.position = 'fixed';
+                                parentContainer.style.left = '0px';
+                                parentContainer.style.top = '0px';
+                                parentContainer.style.zIndex = '-50';
+                                parentContainer.style.opacity = '1';
+                                parentContainer.style.pointerEvents = 'none';
+                            }
+
+                            const { jsPDF } = window.jspdf;
+                            const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
+                            const pdfWidth = pdf.internal.pageSize.getWidth();
+                            const pdfHeight = pdf.internal.pageSize.getHeight();
+                            const CHUNK_SIZE = 10;
+                            const chunks = [];
+                            for (let i = 0; i < rows.length; i += CHUNK_SIZE) chunks.push(rows.slice(i, i + CHUNK_SIZE));
+                            const totalPages = chunks.length;
+
+                            for (let pIdx = 0; pIdx < totalPages; pIdx++) {
+                                updateLiveProcessOverlay({ step: `Rendering Page ${pIdx + 1} of ${totalPages}...`, progress: Math.round(35 + ((pIdx + 1) / totalPages) * 60) });
+                                if (footerPageEl) footerPageEl.textContent = `Page ${pIdx + 1} of ${totalPages}`;
+                                tbodyEl.innerHTML = chunks[pIdx].map(r => `
+                                    <tr style="border-bottom: 1px solid #f1f5f9; height: 48px;">
+                                        <td style="padding: 8px; font-weight: 700; color: #64748b;">${r.sr}</td>
+                                        <td style="padding: 8px; white-space: nowrap;">${r.date}</td>
+                                        <td style="padding: 8px; font-weight: 800; color: #2453d6;">${r.section}</td>
+                                        <td style="padding: 8px; font-weight: 700;">${r.category}</td>
+                                        <td style="padding: 8px;">${String(r.desc || '').replace(/</g, '&lt;')}</td>
+                                        <td style="padding: 8px;">${r.mode}</td>
+                                        <td style="padding: 8px; text-align: right; font-weight: 800; color: #dc2626;">₹${Number(r.amount).toLocaleString('en-IN')}</td>
+                                    </tr>
+                                `).join('');
+
+                                const canvas = await window.html2canvas(slipEl, { scale: 1.45, useCORS: true, backgroundColor: '#ffffff', width: 794, height: 1123, windowWidth: 794, windowHeight: 1123, x: 0, y: 0 });
+                                const imgData = canvas.toDataURL('image/jpeg', 0.82);
+                                if (pIdx > 0) pdf.addPage();
+                                pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
+                            }
+
+                            if (parentContainer) parentContainer.setAttribute('style', origParentStyle || 'position: fixed; left: -9999px; top: -9999px; width: 794px; z-index: -1;');
+                            pdf.save(`NeoKhata_Udhar_${exportScope.toUpperCase()}_${docId}.pdf`);
+                            showToast(`PDF downloaded (${totalPages} page${totalPages > 1 ? 's' : ''}, max 10 items/page)!`);
+                        } finally {
+                            hideLiveProcessOverlay();
+                        }
+                    }, `Preparing ${exportScope.toUpperCase()} PDF Statement...`);
+                } catch (err) {
+                    showToast('PDF export error, please try again', 'error');
+                }
+            }
+
+            function renderRemindersPanel(reminders) {
+                const urgentCount = reminders.filter(r => r.urg.isAdvanceAlert).length;
+                return `
+                    <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-white to-rose-50/80 dark:from-amber-950/35 dark:via-neutral-900 dark:to-rose-950/30 border border-amber-300/80 dark:border-amber-800/60 space-y-3 text-xs shadow-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-amber-200/70 dark:border-neutral-800">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[9.5px] font-black uppercase tracking-wider">Smart Advance Reminder Engine</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 font-black text-[9.5px]">${urgentCount} Urgent (≤7d / 48h)</span>
+                                </div>
+                                <h4 class="text-sm sm:text-base font-black text-neutral-900 dark:text-white mt-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bell text-amber-600"></i> Upcoming Collections &amp; Payment Reminders (Earliest Due First)
+                                </h4>
+                            </div>
+                            <button type="button" onclick="NeoKhataUdharModesAddon.exportViewPdf('reminders')" class="px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 text-white font-black text-[11px] flex items-center gap-1.5 shadow-xs">
+                                <i class="fa-solid fa-file-pdf text-rose-500"></i> Reminders PDF
+                            </button>
+                        </div>
+
+                        <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                            ${reminders.length ? reminders.map((r, idx) => `
+                                <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border ${r.urg.rankTier <= 3 ? 'border-rose-400/70' : 'border-neutral-200 dark:border-neutral-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div class="flex items-start gap-2.5 min-w-0">
+                                        <span class="px-2 py-1 rounded-lg bg-primary-600 text-white font-mono font-black text-[10px] flex-shrink-0">#${idx + 1}</span>
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="font-black text-neutral-900 dark:text-white truncate">${r.name}</span>
+                                                <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase ${r.modeBadgeClass}">${r.modeLabel}</span>
+                                                <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase ${r.urg.badgeClass}">${r.urg.badge} (${r.urg.timeText})</span>
+                                            </div>
+                                            <div class="text-[10.5px] text-neutral-500 mt-0.5">${r.info} • Due Date: <strong class="font-mono text-neutral-800 dark:text-neutral-200">${r.dueDate}</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end gap-2 flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-neutral-100 dark:border-neutral-800">
+                                        <span class="font-black text-sm text-rose-600 tabular-nums">₹${r.dueAmount.toLocaleString('en-IN')}</span>
+                                        <button type="button" onclick="NeoKhataUdharModesAddon.sendReminderWhatsApp('${r.mode}', '${r.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-300 hover:text-white font-black text-[10px] transition"><i class="fa-brands fa-whatsapp mr-1"></i>Remind</button>
+                                        <button type="button" onclick="NeoKhataUdharModesAddon.markReminderPaid('${r.mode}', '${r.id}')" class="px-2.5 py-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-black text-[10px] transition">Mark Paid</button>
+                                    </div>
+                                </div>
+                            `).join('') : '<div class="text-center py-6 text-neutral-400 font-semibold">No pending payments due right now.</div>'}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderLibraryView() {
+                const st = ensureData();
+                const ls = st.librarySettings;
+                const students = st.libraryStudents || [];
+                const totalFees = students.reduce((s, x) => s + (Number(x.feeAmount) || 0), 0);
+                const totalPaid = students.reduce((s, x) => s + (Number(x.paidAmount) || 0), 0);
+                const totalDue = Math.max(0, totalFees - totalPaid);
+                const todayStr = new Date().toISOString().split('T')[0];
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-indigo-50/90 via-white to-sky-50/80 dark:from-indigo-950/35 dark:via-neutral-900 dark:to-sky-950/30 border border-indigo-300/80 dark:border-indigo-800/60 space-y-4 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-indigo-200/70 dark:border-neutral-800">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[9.5px] font-black uppercase tracking-wider">Library Seat &amp; Fee Management</span>
+                                <h4 class="text-base sm:text-lg font-black text-neutral-900 dark:text-white mt-1 flex items-center gap-2">
+                                    <i class="fa-solid fa-book-bookmark text-indigo-600"></i> Library Mode (लाइब्रेरी मैनेजमेंट)
+                                </h4>
+                            </div>
+                            <button type="button" onclick="NeoKhataUdharModesAddon.exportViewPdf('library')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-file-pdf"></i> Download Library PDF
+                            </button>
+                        </div>
+
+                        <!-- Library KPI Strip -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-indigo-200/80 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-neutral-400 block">Library Students</span>
+                                <strong class="text-lg font-black text-indigo-600">${students.length}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-emerald-200/80 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-neutral-400 block">Total Collected</span>
+                                <strong class="text-lg font-black text-emerald-600">₹${totalPaid.toLocaleString('en-IN')}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-rose-200/80 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-neutral-400 block">Pending Seat Dues</span>
+                                <strong class="text-lg font-black text-rose-600">₹${totalDue.toLocaleString('en-IN')}</strong>
+                            </div>
+                        </div>
+
+                        <!-- One-Time Seat Rate Configuration -->
+                        <form onsubmit="NeoKhataUdharModesAddon.saveLibraryPresets(event)" class="p-3.5 rounded-2xl bg-white dark:bg-neutral-900 border border-indigo-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                            <div class="sm:col-span-4">
+                                <label class="block text-[9.5px] font-black uppercase text-indigo-600 mb-1">Reserved Seat Price (₹) *</label>
+                                <input type="number" step="any" min="0" id="lib-preset-reserved" value="${ls.reservedPrice}" required class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-black">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-[9.5px] font-black uppercase text-sky-600 mb-1">Unreserved Seat Price (₹) *</label>
+                                <input type="number" step="any" min="0" id="lib-preset-unreserved" value="${ls.unreservedPrice}" required class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-black">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-1">Cycle (Days)</label>
+                                <input type="number" min="1" id="lib-preset-cycle" value="${ls.cycleDays || 30}" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="submit" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[11px]">Save Rates</button>
+                            </div>
+                        </form>
+
+                        <!-- Add / Edit Library Student Form -->
+                        <form onsubmit="NeoKhataUdharModesAddon.saveLibraryStudent(event)" class="p-3.5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2.5">
+                            <div class="font-black text-neutral-900 dark:text-white">${editingLibraryId ? 'Edit Library Student' : '+ Add Library Student (Auto-fills Reserved/Unreserved Fee)'}</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Student Name *</label>
+                                    <input type="text" id="lib-stu-name" required placeholder="e.g. Ankit Verma" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Mobile</label>
+                                    <input type="tel" id="lib-stu-phone" maxlength="10" placeholder="9876543210" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-mono font-bold">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Seat Type *</label>
+                                    <select id="lib-stu-seattype" onchange="NeoKhataUdharModesAddon.onLibraryFormInputChange()" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                        <option value="Reserved">Reserved (₹${ls.reservedPrice})</option>
+                                        <option value="Unreserved">Unreserved (₹${ls.unreservedPrice})</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Seat No.</label>
+                                    <input type="text" id="lib-stu-seatno" placeholder="e.g. S-12" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Joining Date *</label>
+                                    <input type="date" id="lib-stu-joining" value="${todayStr}" onchange="NeoKhataUdharModesAddon.onLibraryFormInputChange()" required class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Seat Fee (₹)</label>
+                                    <input type="number" step="any" min="0" id="lib-stu-fee" value="${ls.reservedPrice}" required class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-black text-indigo-600">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Paid Now (₹)</label>
+                                    <input type="number" step="any" min="0" id="lib-stu-paid" value="0" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-black text-emerald-600">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Next Due Date</label>
+                                    <input type="date" id="lib-stu-duedate" value="${addDaysIso(todayStr, ls.cycleDays || 30)}" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Shift / Note</label>
+                                    <input type="text" id="lib-stu-note" placeholder="e.g. Full Day / Locker" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <button type="submit" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs">Save Student</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Library Students Directory -->
+                        <div class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                            ${students.length ? students.map(s => {
+                                const due = Math.max(0, (Number(s.feeAmount) || 0) - (Number(s.paidAmount) || 0));
+                                const urg = computeUrgencyMeta(s.dueDate, due);
+                                return `
+                                    <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="font-black text-neutral-900 dark:text-white">${s.name}</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[9px] font-black">${s.seatType}${s.seatNo ? ` • Seat ${s.seatNo}` : ''}</span>
+                                                <span class="px-2 py-0.5 rounded-full text-[9px] font-black ${urg.badgeClass}">${urg.badge} (${urg.timeText})</span>
+                                            </div>
+                                            <div class="text-[10px] text-neutral-500 mt-0.5">Joined: ${s.joiningDate || '-'} • Next Due: <strong>${s.dueDate || '-'}</strong> • Fee: ₹${s.feeAmount} (Paid: ₹${s.paidAmount})</div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                                            <span class="font-black text-xs ${due > 0 ? 'text-rose-600' : 'text-emerald-600'} mr-1">${due > 0 ? `Due ₹${due}` : 'Paid ✓'}</span>
+                                            ${due > 0 ? `<button type="button" onclick="NeoKhataUdharModesAddon.markLibraryStudentPaid('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-black text-[10px]">Collect</button>` : ''}
+                                            <button type="button" onclick="NeoKhataUdharModesAddon.editLibraryStudent('${s.id}')" class="p-1.5 rounded-lg bg-primary-500/10 text-primary-600"><i class="fa-solid fa-pen"></i></button>
+                                            <button type="button" onclick="NeoKhataUdharModesAddon.deleteLibraryStudent('${s.id}')" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-600"><i class="fa-solid fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('') : '<div class="text-center py-6 text-neutral-400">No library students added yet.</div>'}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderCoachingView() {
+                const st = ensureData();
+                const cs = st.coachingSettings;
+                const students = st.coachingStudents || [];
+                const totalFees = students.reduce((s, x) => s + (Number(x.feeAmount) || 0), 0);
+                const totalPaid = students.reduce((s, x) => s + (Number(x.paidAmount) || 0), 0);
+                const totalDue = Math.max(0, totalFees - totalPaid);
+                const todayStr = new Date().toISOString().split('T')[0];
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-white to-orange-50/80 dark:from-amber-950/35 dark:via-neutral-900 dark:to-orange-950/30 border border-amber-300/80 dark:border-amber-800/60 space-y-4 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-200/70 dark:border-neutral-800">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[9.5px] font-black uppercase tracking-wider">Coaching &amp; Teacher Fee Management</span>
+                                <h4 class="text-base sm:text-lg font-black text-neutral-900 dark:text-white mt-1 flex items-center gap-2">
+                                    <i class="fa-solid fa-chalkboard-user text-amber-600"></i> Coaching Mode (कोचिंग / टीचर फीस)
+                                </h4>
+                            </div>
+                            <button type="button" onclick="NeoKhataUdharModesAddon.exportViewPdf('coaching')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-file-pdf"></i> Download Coaching PDF
+                            </button>
+                        </div>
+
+                        <!-- Coaching KPI Strip -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-amber-200/80 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-neutral-400 block">Coaching Students</span>
+                                <strong class="text-lg font-black text-amber-600">${students.length}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-emerald-200/80 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-neutral-400 block">Fees Collected</span>
+                                <strong class="text-lg font-black text-emerald-600">₹${totalPaid.toLocaleString('en-IN')}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-rose-200/80 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-neutral-400 block">Pending Fee Dues</span>
+                                <strong class="text-lg font-black text-rose-600">₹${totalDue.toLocaleString('en-IN')}</strong>
+                            </div>
+                        </div>
+
+                        <!-- One-Time Fixed Fee Setup -->
+                        <form onsubmit="NeoKhataUdharModesAddon.saveCoachingPresets(event)" class="p-3.5 rounded-2xl bg-white dark:bg-neutral-900 border border-amber-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                            <div class="sm:col-span-4">
+                                <label class="block text-[9.5px] font-black uppercase text-amber-700 dark:text-amber-300 mb-1">Fixed Monthly / Batch Fee (₹) *</label>
+                                <input type="number" step="any" min="0" id="coach-preset-fee" value="${cs.fixedFee}" required class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-black">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-1">Default Batch / Subject</label>
+                                <input type="text" id="coach-preset-batch" value="${String(cs.defaultBatch || '').replace(/"/g, '&quot;')}" placeholder="e.g. Class 10 Maths / Morning Batch" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-1">Cycle (Days)</label>
+                                <input type="number" min="1" id="coach-preset-cycle" value="${cs.cycleDays || 30}" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="submit" class="w-full py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px]">Save Fee</button>
+                            </div>
+                        </form>
+
+                        <!-- Add / Edit Coaching Student Form -->
+                        <form onsubmit="NeoKhataUdharModesAddon.saveCoachingStudent(event)" class="p-3.5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2.5">
+                            <div class="font-black text-neutral-900 dark:text-white">${editingCoachingId ? 'Edit Coaching Student' : '+ Add Coaching Student (Auto-applies Fixed Fee)'}</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                                <div class="sm:col-span-4">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Student Name *</label>
+                                    <input type="text" id="coach-stu-name" required placeholder="e.g. Priya Sharma" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Mobile</label>
+                                    <input type="tel" id="coach-stu-phone" maxlength="10" placeholder="9876543210" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-mono font-bold">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Batch / Subject</label>
+                                    <input type="text" id="coach-stu-batch" value="${String(cs.defaultBatch || '').replace(/"/g, '&quot;')}" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Joining Date *</label>
+                                    <input type="date" id="coach-stu-joining" value="${todayStr}" onchange="NeoKhataUdharModesAddon.onCoachingFormInputChange()" required class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Fixed Fee (₹)</label>
+                                    <input type="number" step="any" min="0" id="coach-stu-fee" value="${cs.fixedFee}" required class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-black text-amber-600">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Paid Now (₹)</label>
+                                    <input type="number" step="any" min="0" id="coach-stu-paid" value="0" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-black text-emerald-600">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Next Due Date</label>
+                                    <input type="date" id="coach-stu-duedate" value="${addDaysIso(todayStr, cs.cycleDays || 30)}" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-[9px] font-black uppercase text-neutral-400 mb-0.5">Note</label>
+                                    <input type="text" id="coach-stu-note" placeholder="e.g. Roll 14 / Notes" class="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <button type="submit" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs">Save Student</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Coaching Students Directory -->
+                        <div class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                            ${students.length ? students.map(s => {
+                                const due = Math.max(0, (Number(s.feeAmount) || 0) - (Number(s.paidAmount) || 0));
+                                const urg = computeUrgencyMeta(s.dueDate, due);
+                                return `
+                                    <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="font-black text-neutral-900 dark:text-white">${s.name}</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[9px] font-black">${s.batch}</span>
+                                                <span class="px-2 py-0.5 rounded-full text-[9px] font-black ${urg.badgeClass}">${urg.badge} (${urg.timeText})</span>
+                                            </div>
+                                            <div class="text-[10px] text-neutral-500 mt-0.5">Joined: ${s.joiningDate || '-'} • Next Due: <strong>${s.dueDate || '-'}</strong> • Fee: ₹${s.feeAmount} (Paid: ₹${s.paidAmount})</div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                                            <span class="font-black text-xs ${due > 0 ? 'text-rose-600' : 'text-emerald-600'} mr-1">${due > 0 ? `Due ₹${due}` : 'Paid ✓'}</span>
+                                            ${due > 0 ? `<button type="button" onclick="NeoKhataUdharModesAddon.markCoachingStudentPaid('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-black text-[10px]">Collect</button>` : ''}
+                                            <button type="button" onclick="NeoKhataUdharModesAddon.editCoachingStudent('${s.id}')" class="p-1.5 rounded-lg bg-primary-500/10 text-primary-600"><i class="fa-solid fa-pen"></i></button>
+                                            <button type="button" onclick="NeoKhataUdharModesAddon.deleteCoachingStudent('${s.id}')" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-600"><i class="fa-solid fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('') : '<div class="text-center py-6 text-neutral-400">No coaching students added yet.</div>'}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderAllUnifiedOverview(reminders) {
+                const st = ensureData();
+                let kiranaDue = 0;
+                (st.udharCustomers || []).forEach(c => {
+                    const { net } = getUdharCustomerBalance(c);
+                    if (net > 0) kiranaDue += net;
+                });
+                const libDue = (st.libraryStudents || []).reduce((s, x) => s + Math.max(0, (Number(x.feeAmount) || 0) - (Number(x.paidAmount) || 0)), 0);
+                const coachDue = (st.coachingStudents || []).reduce((s, x) => s + Math.max(0, (Number(x.feeAmount) || 0) - (Number(x.paidAmount) || 0)), 0);
+                const combinedDue = kiranaDue + libDue + coachDue;
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-primary-500/10 via-white to-indigo-500/10 dark:from-primary-950/35 dark:via-neutral-900 dark:to-indigo-950/35 border border-primary-300/70 dark:border-primary-800/60 space-y-3.5 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-primary-600 text-white text-[9.5px] font-black uppercase tracking-wider">All Business Modes Unified</span>
+                                <h4 class="text-sm sm:text-base font-black text-neutral-900 dark:text-white mt-1">Combined Receivables: Kirana + Library + Coaching</h4>
+                            </div>
+                            <button type="button" onclick="NeoKhataUdharModesAddon.exportViewPdf('all')" class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-black text-xs flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-file-pdf"></i> Download All Modes PDF
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-primary-200 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-neutral-400 block">Combined Due</span>
+                                <strong class="text-base sm:text-lg font-black text-primary-600">₹${combinedDue.toLocaleString('en-IN')}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-rose-200 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-rose-500 block">Kirana Store Due</span>
+                                <strong class="text-base sm:text-lg font-black text-rose-600">₹${kiranaDue.toLocaleString('en-IN')}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-indigo-200 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-indigo-500 block">Library Dues (${st.libraryStudents.length})</span>
+                                <strong class="text-base sm:text-lg font-black text-indigo-600">₹${libDue.toLocaleString('en-IN')}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-amber-200 dark:border-neutral-800">
+                                <span class="text-[9.5px] font-black uppercase text-amber-600 block">Coaching Dues (${st.coachingStudents.length})</span>
+                                <strong class="text-base sm:text-lg font-black text-amber-600">₹${coachDue.toLocaleString('en-IN')}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    ${renderRemindersPanel(reminders)}
+                `;
+            }
+
+            function render() {
+                try {
+                    const host = document.getElementById('udhar-specialized-modes-container');
+                    if (!host) return;
+                    const reminders = collectAllPendingReminders(activeMode);
+                    if (activeMode === 'library') {
+                        host.innerHTML = renderLibraryView() + renderRemindersPanel(reminders);
+                    } else if (activeMode === 'coaching') {
+                        host.innerHTML = renderCoachingView() + renderRemindersPanel(reminders);
+                    } else if (activeMode === 'kirana') {
+                        host.innerHTML = renderRemindersPanel(reminders);
+                    } else {
+                        host.innerHTML = renderAllUnifiedOverview(reminders);
+                    }
+                } catch (e) {}
+            }
+
+            return {
+                setMode,
+                render,
+                saveLibraryPresets,
+                onLibraryFormInputChange,
+                saveLibraryStudent,
+                editLibraryStudent,
+                deleteLibraryStudent,
+                markLibraryStudentPaid,
+                saveCoachingPresets,
+                onCoachingFormInputChange,
+                saveCoachingStudent,
+                editCoachingStudent,
+                deleteCoachingStudent,
+                markCoachingStudentPaid,
+                sendReminderWhatsApp,
+                markReminderPaid,
+                exportViewPdf
+            };
+        })();
+
+        // Hook NeoKhataUdharModesAddon safely into renderUdharKhata without modifying existing Kirana logic
+        (() => {
+            const origRenderUdharKhata = window.renderUdharKhata;
+            if (typeof origRenderUdharKhata === 'function' && !origRenderUdharKhata._modesWrapped) {
+                window.renderUdharKhata = function() {
+                    origRenderUdharKhata.apply(this, arguments);
+                    NeoKhataUdharModesAddon.render();
+                };
+                window.renderUdharKhata._modesWrapped = true;
+            }
+        })();
     </script>
 
     <!-- Firebase Cloud Sync & Multi-Device Auth Module -->
@@ -22523,6 +23566,999 @@ ${JSON.stringify(liveSnapshot)}`;
                     window.syncCurrentUserFromCloud(true, true);
                 }
             }
+        });
+    </script>
+
+    <!-- ================= MODULAR SUITE ADD-ON: CAMERA SCAN + CONFIRMATION, VOICE COMMANDS, 6-DIGIT SHOPPING COUNTER & MILK EXCEL IMPORT ================= -->
+    <!-- Camera Capture & Auto-Fill Confirmation Modal -->
+    <div id="nk-camera-scan-modal" class="fixed inset-0 z-[240] bg-neutral-950/85 backdrop-blur-xl hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card w-full max-w-lg p-5 sm:p-6 rounded-[2rem] shadow-2xl bg-white/95 dark:bg-neutral-900/95 border border-primary-500/35 space-y-4 text-xs my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 text-white flex items-center justify-center text-sm shadow-sm">
+                        <i class="fa-solid fa-camera"></i>
+                    </span>
+                    <div>
+                        <span class="text-[9.5px] font-black uppercase tracking-wider text-primary-600 block">Smart OCR Capture &amp; Review</span>
+                        <h4 class="text-sm font-black text-neutral-900 dark:text-white">Scan Slip / Bill &amp; Confirm Before Add</h4>
+                    </div>
+                </div>
+                <button type="button" onclick="NeoKhataMasterSuiteAddon.closeCameraScanModal()" class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Live Camera Viewfinder + Photo Gallery Upload -->
+            <div class="space-y-2.5">
+                <div id="nk-cam-video-wrap" class="hidden relative rounded-2xl overflow-hidden bg-black border border-neutral-700">
+                    <video id="nk-cam-video" autoplay playsinline muted class="w-full max-h-56 object-cover"></video>
+                    <div class="p-2.5 bg-black/75 flex items-center justify-center gap-2">
+                        <button type="button" onclick="NeoKhataMasterSuiteAddon.captureCameraFrame()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-dot"></i> Capture Photo
+                        </button>
+                        <button type="button" onclick="NeoKhataMasterSuiteAddon.stopCameraStream()" class="px-3 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">Stop Camera</button>
+                    </div>
+                </div>
+                <canvas id="nk-cam-canvas" class="hidden"></canvas>
+                <div id="nk-cam-preview-wrap" class="hidden rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800">
+                    <img id="nk-cam-preview-img" src="" alt="Captured Slip" class="w-full max-h-40 object-contain mx-auto">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="NeoKhataMasterSuiteAddon.startLiveCamera()" class="py-2.5 px-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-video"></i> Open Live Camera
+                    </button>
+                    <label class="py-2.5 px-3 rounded-xl bg-indigo-600/15 hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 hover:text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition">
+                        <i class="fa-solid fa-image"></i> Upload / Gallery Photo
+                        <input type="file" id="nk-cam-file-input" accept="image/*" capture="environment" onchange="NeoKhataMasterSuiteAddon.handleCapturedPhotoFile(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Step 2: Mandatory User Verification & Edit Form Before Committing -->
+            <form onsubmit="NeoKhataMasterSuiteAddon.confirmAndCommitScannedEntry(event)" class="p-3.5 rounded-2xl bg-neutral-100/90 dark:bg-neutral-800/85 border border-neutral-200 dark:border-neutral-700 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-check-double mr-1"></i>Verify Auto-Filled Details Before Adding</span>
+                    <select id="nk-scan-target-module" onchange="NeoKhataMasterSuiteAddon.toggleScanFieldsByTarget()" class="px-2 py-1 rounded-lg bg-white dark:bg-neutral-900 border font-bold text-[10px]">
+                        <option value="dashboard">Dashboard Entry</option>
+                        <option value="milk">Milk Ledger Entry</option>
+                        <option value="grocery">Shopping Item</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-0.5">Date *</label>
+                        <input type="date" id="nk-scan-date" required class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                    </div>
+                    <div id="nk-scan-shift-wrap" class="hidden">
+                        <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-0.5">Milk Shift</label>
+                        <select id="nk-scan-shift" class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                            <option value="Morning">Morning</option>
+                            <option value="Evening">Evening</option>
+                        </select>
+                    </div>
+                    <div id="nk-scan-type-wrap">
+                        <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-0.5">Entry Type</label>
+                        <select id="nk-scan-type" class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                            <option value="expense">Expense (-)</option>
+                            <option value="income">Income (+)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-0.5">Item / Description *</label>
+                    <input type="text" id="nk-scan-title" required placeholder="e.g. Grocery Bill / Milk Supply" class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-0.5">Qty / Liters</label>
+                        <input type="number" step="any" min="0.01" id="nk-scan-qty" value="1" oninput="NeoKhataMasterSuiteAddon.recalcScanTotal()" class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-black">
+                    </div>
+                    <div>
+                        <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-0.5">Rate (₹)</label>
+                        <input type="number" step="any" min="0" id="nk-scan-rate" value="0" oninput="NeoKhataMasterSuiteAddon.recalcScanTotal()" class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-black">
+                    </div>
+                    <div>
+                        <label class="block text-[9.5px] font-black uppercase text-emerald-600 mb-0.5">Total Amount (₹) *</label>
+                        <input type="number" step="any" min="0.01" id="nk-scan-total" required placeholder="0" class="w-full p-2 rounded-xl bg-emerald-500/10 border border-emerald-400/50 font-black text-emerald-700 dark:text-emerald-300">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="NeoKhataMasterSuiteAddon.closeCameraScanModal()" class="py-2.5 rounded-xl bg-neutral-200 dark:bg-neutral-700 font-bold">Cancel</button>
+                    <button type="submit" class="py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-primary-600 text-white font-black shadow-md flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-plus-circle"></i> Confirm &amp; Add
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Milk Ledger Bulk CSV / Excel (.csv, .xlsx, .xls) Import Modal -->
+    <div id="nk-milk-import-modal" class="fixed inset-0 z-[240] bg-neutral-950/85 backdrop-blur-xl hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card w-full max-w-2xl p-5 sm:p-6 rounded-[2rem] shadow-2xl bg-white/95 dark:bg-neutral-900/95 border border-cyan-500/35 space-y-4 text-xs my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-cyan-600 text-white flex items-center justify-center text-sm shadow-sm">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </span>
+                    <div>
+                        <span class="text-[9.5px] font-black uppercase tracking-wider text-cyan-600 block">Bulk Dairy Import</span>
+                        <h4 class="text-sm font-black text-neutral-900 dark:text-white">Import Milk Entries (.CSV, .XLSX, .XLS)</h4>
+                    </div>
+                </div>
+                <button type="button" onclick="NeoKhataMasterSuiteAddon.closeMilkImportModal()" class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                <div>
+                    <label class="block text-[10px] font-black uppercase text-neutral-500 mb-1">Assign Imported Rows to Customer *</label>
+                    <select id="nk-milk-import-customer" class="w-full p-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-bold"></select>
+                </div>
+                <div>
+                    <label class="w-full py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                        <i class="fa-solid fa-upload"></i> Choose .CSV / .XLSX / .XLS File
+                        <input type="file" id="nk-milk-import-file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onchange="NeoKhataMasterSuiteAddon.handleMilkImportFile(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <div id="nk-milk-import-preview-box" class="space-y-2">
+                <div class="p-4 rounded-2xl bg-neutral-100/80 dark:bg-neutral-800/80 text-center text-neutral-500">
+                    Upload a CSV or Excel sheet with columns: <strong>Date, Shift (Morning/Evening), Rate, Quantity, Total</strong>.
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                <span id="nk-milk-import-summary" class="font-bold text-neutral-500">0 rows ready</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="NeoKhataMasterSuiteAddon.closeMilkImportModal()" class="px-4 py-2 rounded-xl bg-neutral-200 dark:bg-neutral-700 font-bold">Cancel</button>
+                    <button type="button" onclick="NeoKhataMasterSuiteAddon.commitMilkBulkImport()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow-sm">
+                        <i class="fa-solid fa-check mr-1"></i> Import Selected Rows
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const NeoKhataMasterSuiteAddon = (() => {
+            let _camStream = null;
+            let _milkImportRows = [];
+            let _voiceRecognition = null;
+            let _shopCodeTicker = null;
+            let _loadedCounterOrder = null;
+
+            // ---------------- 1. STRICT NEWEST-DATE-FIRST SORTING ----------------
+            function parseFlexibleDateMs(dVal) {
+                if (!dVal) return 0;
+                const str = String(dVal).trim();
+                if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+                    const t = new Date(`${str}T12:00:00`).getTime();
+                    return isNaN(t) ? 0 : t;
+                }
+                const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+                if (dmy) {
+                    const yr = dmy[3].length === 2 ? `20${dmy[3]}` : dmy[3];
+                    const t = new Date(`${yr}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}T12:00:00`).getTime();
+                    return isNaN(t) ? 0 : t;
+                }
+                const t = new Date(str).getTime();
+                return isNaN(t) ? 0 : t;
+            }
+
+            function normalizeToIsoYmd(dVal) {
+                const ms = parseFlexibleDateMs(dVal);
+                if (!ms) return new Date().toISOString().split('T')[0];
+                return new Date(ms).toISOString().split('T')[0];
+            }
+
+            function sortNewestDatesFirstAllCollections() {
+                try {
+                    if (Array.isArray(appState.transactions)) {
+                        appState.transactions.sort((a, b) => parseFlexibleDateMs(b.date) - parseFlexibleDateMs(a.date));
+                    }
+                    if (appState.milkData && Array.isArray(appState.milkData.entries)) {
+                        appState.milkData.entries.sort((a, b) => parseFlexibleDateMs(b.date) - parseFlexibleDateMs(a.date));
+                    }
+                    if (appState.milkData && Array.isArray(appState.milkData.khata)) {
+                        appState.milkData.khata.sort((a, b) => parseFlexibleDateMs(b.date) - parseFlexibleDateMs(a.date));
+                    }
+                    if (Array.isArray(appState.udharCustomers)) {
+                        appState.udharCustomers.forEach(c => {
+                            if (Array.isArray(c.entries)) {
+                                c.entries.sort((a, b) => parseFlexibleDateMs(b.date) - parseFlexibleDateMs(a.date));
+                            }
+                        });
+                    }
+                } catch (e) {}
+            }
+
+            // ---------------- 2. CAMERA SCAN / PHOTO CAPTURE + AUTO-FILL + USER CONFIRMATION ----------------
+            function openCameraScanModal(targetModule = 'dashboard') {
+                const modal = document.getElementById('nk-camera-scan-modal');
+                if (!modal) return;
+                const sel = document.getElementById('nk-scan-target-module');
+                if (sel) sel.value = targetModule;
+                const dateInp = document.getElementById('nk-scan-date');
+                if (dateInp) dateInp.value = new Date().toISOString().split('T')[0];
+                toggleScanFieldsByTarget();
+                modal.classList.replace('hidden', 'flex');
+            }
+
+            function closeCameraScanModal() {
+                stopCameraStream();
+                document.getElementById('nk-camera-scan-modal')?.classList.replace('flex', 'hidden');
+            }
+
+            function toggleScanFieldsByTarget() {
+                const target = document.getElementById('nk-scan-target-module')?.value || 'dashboard';
+                document.getElementById('nk-scan-shift-wrap')?.classList.toggle('hidden', target !== 'milk');
+                document.getElementById('nk-scan-type-wrap')?.classList.toggle('hidden', target !== 'dashboard');
+            }
+
+            function recalcScanTotal() {
+                const q = parseFloat(document.getElementById('nk-scan-qty')?.value) || 0;
+                const r = parseFloat(document.getElementById('nk-scan-rate')?.value) || 0;
+                const totInp = document.getElementById('nk-scan-total');
+                if (totInp && q > 0 && r > 0) {
+                    totInp.value = (q * r).toFixed(2);
+                }
+            }
+
+            async function startLiveCamera() {
+                try {
+                    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                        showToast('Live camera not available — choose a photo from gallery instead', 'error');
+                        document.getElementById('nk-cam-file-input')?.click();
+                        return;
+                    }
+                    stopCameraStream();
+                    _camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+                    const video = document.getElementById('nk-cam-video');
+                    if (video) {
+                        video.srcObject = _camStream;
+                        document.getElementById('nk-cam-video-wrap')?.classList.remove('hidden');
+                    }
+                } catch (err) {
+                    showToast('Camera permission denied — please upload a photo from gallery', 'error');
+                    document.getElementById('nk-cam-file-input')?.click();
+                }
+            }
+
+            function stopCameraStream() {
+                if (_camStream) {
+                    try { _camStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+                    _camStream = null;
+                }
+                document.getElementById('nk-cam-video-wrap')?.classList.add('hidden');
+            }
+
+            function captureCameraFrame() {
+                const video = document.getElementById('nk-cam-video');
+                const canvas = document.getElementById('nk-cam-canvas');
+                if (!video || !canvas) return;
+                canvas.width = video.videoWidth || 640;
+                canvas.height = video.videoHeight || 480;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                stopCameraStream();
+                processCapturedImageDataUrl(dataUrl, 'image/jpeg');
+            }
+
+            function handleCapturedPhotoFile(e) {
+                const file = e.target?.files?.[0];
+                if (!file) return;
+                e.target.value = '';
+                const reader = new FileReader();
+                reader.onload = () => processCapturedImageDataUrl(String(reader.result || ''), file.type || 'image/jpeg');
+                reader.readAsDataURL(file);
+            }
+
+            async function processCapturedImageDataUrl(dataUrl, mimeType) {
+                const prevWrap = document.getElementById('nk-cam-preview-wrap');
+                const prevImg = document.getElementById('nk-cam-preview-img');
+                if (prevWrap && prevImg) {
+                    prevImg.src = dataUrl;
+                    prevWrap.classList.remove('hidden');
+                }
+                const target = document.getElementById('nk-scan-target-module')?.value || 'dashboard';
+                const todayStr = new Date().toISOString().split('T')[0];
+
+                // Default safe pre-fill before Gemini OCR refinement
+                if (document.getElementById('nk-scan-date')) document.getElementById('nk-scan-date').value = todayStr;
+                if (document.getElementById('nk-scan-title') && !document.getElementById('nk-scan-title').value) {
+                    document.getElementById('nk-scan-title').value = target === 'milk' ? 'Scanned Milk Slip' : 'Scanned Receipt';
+                }
+
+                try {
+                    const base64Data = dataUrl.split(',')[1];
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=`;
+                    const payload = {
+                        contents: [{
+                            role: 'user',
+                            parts: [
+                                { text: 'Extract slip/receipt details as JSON with keys: date (YYYY-MM-DD or empty), shift (Morning or Evening), title (string), qty (number), rate (number), total (number). Return ONLY valid JSON.' },
+                                { inlineData: { mimeType, data: base64Data } }
+                            ]
+                        }],
+                        generationConfig: { responseMimeType: 'application/json' }
+                    };
+                    const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+                        const parsed = JSON.parse(raw);
+                        if (parsed.date) document.getElementById('nk-scan-date').value = normalizeToIsoYmd(parsed.date);
+                        if (parsed.shift && document.getElementById('nk-scan-shift')) {
+                            document.getElementById('nk-scan-shift').value = /evening/i.test(parsed.shift) ? 'Evening' : 'Morning';
+                        }
+                        if (parsed.title) document.getElementById('nk-scan-title').value = String(parsed.title).trim();
+                        if (Number(parsed.qty) > 0) document.getElementById('nk-scan-qty').value = Number(parsed.qty);
+                        if (Number(parsed.rate) > 0) document.getElementById('nk-scan-rate').value = Number(parsed.rate);
+                        if (Number(parsed.total) > 0) document.getElementById('nk-scan-total').value = Number(parsed.total);
+                    }
+                } catch (e) {}
+                showToast('Auto-filled from photo! Please verify values and click "Confirm & Add".');
+            }
+
+            function confirmAndCommitScannedEntry(e) {
+                e.preventDefault();
+                const target = document.getElementById('nk-scan-target-module')?.value || 'dashboard';
+                const dateStr = normalizeToIsoYmd(document.getElementById('nk-scan-date')?.value);
+                const title = (document.getElementById('nk-scan-title')?.value || '').trim() || 'Scanned Entry';
+                const qty = Math.max(0.01, parseFloat(document.getElementById('nk-scan-qty')?.value) || 1);
+                const rate = Math.max(0, parseFloat(document.getElementById('nk-scan-rate')?.value) || 0);
+                const total = Math.max(0.01, parseFloat(document.getElementById('nk-scan-total')?.value) || (qty * rate));
+
+                if (target === 'milk') {
+                    const md = ensureMilkDataState();
+                    const custId = document.getElementById('milk-qe-customer')?.value || md.customers[0]?.id;
+                    const shift = document.getElementById('nk-scan-shift')?.value || 'Morning';
+                    const effRate = rate > 0 ? rate : Number((total / qty).toFixed(2));
+                    const entryId = `me_scan_${Date.now()}`;
+                    if (custId) {
+                        md.entries.unshift({ id: entryId, customerId: custId, date: dateStr, shift, liters: qty, rate: effRate, total: Number(total.toFixed(2)) });
+                        logUnifiedAutoHistoryEntry({
+                            section: 'milk',
+                            type: 'income',
+                            amount: total,
+                            category: 'Milk Income',
+                            mode: 'UPI',
+                            sourceRefId: entryId,
+                            note: `[Scanned Milk] ${qty}L (${shift}) @ ₹${effRate}`,
+                            dedupeKey: `scan_milk_${entryId}`,
+                            notifyOnDuplicate: false,
+                            silentSuccess: true
+                        });
+                    }
+                } else if (target === 'grocery') {
+                    if (!Array.isArray(appState.groceryItems)) appState.groceryItems = [];
+                    appState.groceryItems.unshift({
+                        id: `groc_scan_${Date.now()}`,
+                        name: title,
+                        qty,
+                        unit: 'Pieces (pcs)',
+                        unitPrice: rate > 0 ? rate : Number((total / qty).toFixed(2)),
+                        price: Number(total.toFixed(2)),
+                        checked: true
+                    });
+                } else {
+                    const txType = document.getElementById('nk-scan-type')?.value || 'expense';
+                    const res = logUnifiedAutoHistoryEntry({
+                        section: 'dashboard',
+                        type: txType,
+                        amount: total,
+                        category: 'Other',
+                        mode: 'UPI',
+                        note: `[Scanned] ${title}`,
+                        dedupeKey: `scan_tx_${Date.now()}`,
+                        notifyOnDuplicate: false,
+                        silentSuccess: true
+                    });
+                    if (res?.tx) res.tx.date = new Date(`${dateStr}T12:00:00`).toISOString();
+                }
+
+                sortNewestDatesFirstAllCollections();
+                saveState();
+                updateAll();
+                closeCameraScanModal();
+                showToast(`Confirmed & added ₹${total.toLocaleString('en-IN')} under ${dateStr}!`);
+            }
+
+            // ---------------- 3. APP-WIDE VOICE CHAT & VOICE ADD/SUBTRACT ----------------
+            function startGlobalVoiceCommand() {
+                const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SpeechRec) {
+                    showToast('Voice recognition is not supported on this browser', 'error');
+                    return;
+                }
+                try {
+                    if (_voiceRecognition) { try { _voiceRecognition.stop(); } catch (e) {} }
+                    const rec = new SpeechRec();
+                    _voiceRecognition = rec;
+                    rec.lang = kfAiSelectedLang === 'en' ? 'en-IN' : 'hi-IN';
+                    rec.interimResults = false;
+                    rec.maxAlternatives = 1;
+                    showToast('🎙️ Listening... Say e.g. "Add 200 Food" or "Subtract 150 Travel"');
+
+                    rec.onresult = (event) => {
+                        const transcript = String(event.results?.[0]?.[0]?.transcript || '').trim();
+                        if (!transcript) return;
+                        handleVoiceTranscriptCommand(transcript);
+                    };
+                    rec.onerror = () => showToast('Could not hear voice clearly — try again', 'error');
+                    rec.start();
+                } catch (e) {
+                    showToast('Unable to start microphone', 'error');
+                }
+            }
+
+            function handleVoiceTranscriptCommand(transcript) {
+                const amtMatch = transcript.match(/(\d+(?:\.\d+)?)/);
+                const isSubtract = /\b(subtract|minus|deduct|remove|ghata|kam|kat)\b|घटा|कम|काट/i.test(transcript);
+                const isAdd = /\b(add|plus|log|jod|jodo|likh|income|expense)\b|जोड़|लिख|डाल/i.test(transcript);
+
+                if (amtMatch && (isAdd || isSubtract)) {
+                    const amt = parseFloat(amtMatch[1]);
+                    const isIncome = /\b(income|salary|received|jama)\b|आय|कमाई|जमा/i.test(transcript);
+                    const finalType = isSubtract ? 'expense' : (isIncome ? 'income' : 'expense');
+                    const noteClean = transcript.replace(/(\d+(?:\.\d+)?)/g, '').trim() || 'Voice Entry';
+                    const todayStr = new Date().toISOString().split('T')[0];
+
+                    const res = logUnifiedAutoHistoryEntry({
+                        section: 'dashboard',
+                        type: finalType,
+                        amount: amt,
+                        category: 'Other',
+                        mode: 'UPI',
+                        note: `[Voice] ${noteClean}`,
+                        dedupeKey: `voice_${Date.now()}`,
+                        notifyOnDuplicate: false,
+                        silentSuccess: true
+                    });
+                    if (res?.tx) res.tx.date = new Date(`${todayStr}T12:00:00`).toISOString();
+                    sortNewestDatesFirstAllCollections();
+                    saveState();
+                    updateAll();
+                    showToast(`🎙️ Voice Logged: ${finalType === 'income' ? '+' : '-'}₹${amt.toLocaleString('en-IN')} (${noteClean})`);
+                    return;
+                }
+
+                // Otherwise route directly into NeoKhata AI Advisor (Akanksha / Amit)
+                openKhataFlowAiChat();
+                if (!kfAiSelectedLang) {
+                    kfAiSelectedLang = 'hinglish';
+                    renderKhataFlowAiQuickChips();
+                }
+                const inp = document.getElementById('kf-ai-input');
+                if (inp) inp.value = transcript;
+                sendKhataFlowAiMessage({ preventDefault: () => {} });
+            }
+
+            // ---------------- 4. SMART GROCERY 6-DIGIT TIMED ORDER CODE & DEDICATED PDF BILL ----------------
+            function ensureShoppingCounterState() {
+                if (!appState.shoppingTimedOrderCode || typeof appState.shoppingTimedOrderCode !== 'object') {
+                    appState.shoppingTimedOrderCode = {
+                        code: generateStrictSixDigitNumericCode(),
+                        durationMins: 30,
+                        expiresAt: Date.now() + 30 * 60000
+                    };
+                }
+                const sc = appState.shoppingTimedOrderCode;
+                if (!/^\d{6}$/.test(String(sc.code || ''))) sc.code = generateStrictSixDigitNumericCode();
+                if (!sc.expiresAt || Date.now() >= Number(sc.expiresAt)) {
+                    const old = sc.code;
+                    sc.code = generateStrictSixDigitNumericCode(old);
+                    sc.expiresAt = Date.now() + (Number(sc.durationMins) || 30) * 60000;
+                    publishShoppingCodeSnapshot(old);
+                }
+                if (!Array.isArray(appState.shoppingCodeBillsHistory)) appState.shoppingCodeBillsHistory = [];
+                return sc;
+            }
+
+            function publishShoppingCodeSnapshot(oldCode = '') {
+                try {
+                    const sc = ensureShoppingCounterState();
+                    const items = (appState.groceryItems || []).filter(i => i.checked || true);
+                    const snap = {
+                        code: sc.code,
+                        customerName: getPrimaryUserName(),
+                        expiresAt: sc.expiresAt,
+                        items: items.map(it => ({
+                            id: it.id,
+                            name: it.name,
+                            qty: Number(it.qty) || 1,
+                            unit: it.unit || 'Kg',
+                            rate: Number(it.unitPrice) || (Number(it.qty) > 0 ? Number((Number(it.price || 0) / Number(it.qty)).toFixed(2)) : 0),
+                            total: Number(it.price) || 0
+                        })),
+                        updatedAt: Date.now()
+                    };
+                    const dir = JSON.parse(localStorage.getItem('neokhata_shop_order_codes') || '{}');
+                    if (oldCode && dir[oldCode]) delete dir[oldCode];
+                    dir[snap.code] = snap;
+                    safeLocalStorageSet('neokhata_shop_order_codes', JSON.stringify(dir));
+                } catch (e) {}
+            }
+
+            function setShoppingOrderCodeDuration(minsVal) {
+                const mins = Math.max(1, parseInt(minsVal, 10) || 30);
+                const sc = ensureShoppingCounterState();
+                sc.durationMins = mins;
+                sc.expiresAt = Date.now() + mins * 60000;
+                saveState();
+                publishShoppingCodeSnapshot();
+                updateShoppingCodeUi();
+                showToast(`Shopping Order ID ${sc.code} validity set to ${mins} minutes`);
+            }
+
+            function rotateShoppingOrderCode(manual = true) {
+                const sc = ensureShoppingCounterState();
+                const old = sc.code;
+                sc.code = generateStrictSixDigitNumericCode(old);
+                sc.expiresAt = Date.now() + (Number(sc.durationMins) || 30) * 60000;
+                saveState();
+                publishShoppingCodeSnapshot(old);
+                updateShoppingCodeUi();
+                if (manual) showToast(`New 6-Digit Order Code: ${sc.code}`);
+            }
+
+            function updateShoppingCodeUi() {
+                const sc = ensureShoppingCounterState();
+                const codeEl = document.getElementById('nk-shop-order-code');
+                const timerEl = document.getElementById('nk-shop-order-timer');
+                if (codeEl && codeEl.textContent !== sc.code) codeEl.textContent = sc.code;
+                const rem = Math.max(0, Number(sc.expiresAt) - Date.now());
+                if (rem <= 0) {
+                    rotateShoppingOrderCode(false);
+                    return;
+                }
+                if (timerEl) {
+                    const sec = Math.ceil(rem / 1000);
+                    const m = Math.floor(sec / 60);
+                    const s = sec % 60;
+                    timerEl.textContent = `${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+                }
+            }
+
+            function lookupShopkeeperCounterCode() {
+                const inp = document.getElementById('nk-shop-counter-search');
+                const code = String(inp?.value || '').replace(/\D/g, '').slice(0, 6);
+                if (code.length !== 6) {
+                    showToast('Enter a valid 6-digit numeric customer order code', 'error');
+                    return;
+                }
+                publishShoppingCodeSnapshot();
+                const dir = JSON.parse(localStorage.getItem('neokhata_shop_order_codes') || '{}');
+                const found = dir[code];
+                if (!found || Number(found.expiresAt) <= Date.now()) {
+                    showToast(`Order Code ${code} is invalid or expired!`, 'error');
+                    return;
+                }
+                _loadedCounterOrder = JSON.parse(JSON.stringify(found));
+                renderLoadedCounterOrderPanel();
+                showToast(`Loaded ${found.items.length} items from Order Code ${code}!`);
+            }
+
+            function renderLoadedCounterOrderPanel() {
+                const box = document.getElementById('nk-shop-counter-loaded-panel');
+                if (!box) return;
+                if (!_loadedCounterOrder) {
+                    box.classList.add('hidden');
+                    box.innerHTML = '';
+                    return;
+                }
+                const ord = _loadedCounterOrder;
+                const grandTotal = (ord.items || []).reduce((s, it) => s + ((Number(it.qty) || 1) * (Number(it.rate) || 0)), 0);
+                box.classList.remove('hidden');
+                box.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-emerald-200 dark:border-neutral-700">
+                        <div>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black uppercase">Counter Order #${ord.code}</span>
+                            <div class="font-black text-xs text-neutral-900 dark:text-white mt-0.5">Customer: ${ord.customerName || 'Customer'} • Total: ₹${grandTotal.toLocaleString('en-IN')}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="NeoKhataMasterSuiteAddon.downloadSixDigitCodeBillPdf()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-[10.5px] shadow-xs flex items-center gap-1">
+                                <i class="fa-solid fa-file-pdf"></i> Download PDF Bill
+                            </button>
+                            <button type="button" onclick="NeoKhataMasterSuiteAddon.finalizeSixDigitCounterBill()" class="px-3 py-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-black text-[10.5px] shadow-xs">
+                                Finalize &amp; Save History
+                            </button>
+                            <button type="button" onclick="NeoKhataMasterSuiteAddon.clearLoadedCounterOrder()" class="px-2 py-1.5 rounded-xl bg-neutral-200 dark:bg-neutral-700 font-bold text-[10px]">Clear</button>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                        ${(ord.items || []).map((it, idx) => {
+                            const lineTot = Number(((Number(it.qty) || 1) * (Number(it.rate) || 0)).toFixed(2));
+                            return `
+                                <div class="p-2 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 grid grid-cols-12 gap-1.5 items-center text-[10.5px]">
+                                    <span class="col-span-5 font-bold truncate">${it.name} (${it.unit})</span>
+                                    <input type="number" step="any" min="0.01" value="${it.qty}" onchange="NeoKhataMasterSuiteAddon.updateCounterLine(${idx}, 'qty', this.value)" class="col-span-2 p-1 rounded bg-neutral-100 dark:bg-neutral-800 border font-black text-center">
+                                    <input type="number" step="any" min="0" value="${it.rate}" onchange="NeoKhataMasterSuiteAddon.updateCounterLine(${idx}, 'rate', this.value)" class="col-span-2 p-1 rounded bg-neutral-100 dark:bg-neutral-800 border font-black text-right">
+                                    <span class="col-span-3 text-right font-black text-emerald-600">₹${lineTot.toLocaleString('en-IN')}</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            function updateCounterLine(idx, field, val) {
+                if (!_loadedCounterOrder || !_loadedCounterOrder.items[idx]) return;
+                _loadedCounterOrder.items[idx][field] = Math.max(0, parseFloat(val) || 0);
+                renderLoadedCounterOrderPanel();
+            }
+
+            function clearLoadedCounterOrder() {
+                _loadedCounterOrder = null;
+                renderLoadedCounterOrderPanel();
+            }
+
+            function finalizeSixDigitCounterBill() {
+                if (!_loadedCounterOrder) return;
+                const ord = _loadedCounterOrder;
+                const grandTotal = (ord.items || []).reduce((s, it) => s + ((Number(it.qty) || 1) * (Number(it.rate) || 0)), 0);
+                const billObj = {
+                    id: `CODE-${ord.code}-${Date.now().toString().slice(-4)}`,
+                    code: ord.code,
+                    customerName: ord.customerName || 'Customer',
+                    items: ord.items.map(it => ({ ...it, total: Number(((Number(it.qty) || 1) * (Number(it.rate) || 0)).toFixed(2)) })),
+                    total: Number(grandTotal.toFixed(2)),
+                    date: new Date().toISOString()
+                };
+                if (!Array.isArray(appState.shoppingCodeBillsHistory)) appState.shoppingCodeBillsHistory = [];
+                appState.shoppingCodeBillsHistory.unshift(billObj);
+                logUnifiedAutoHistoryEntry({
+                    section: 'shopping',
+                    type: 'expense',
+                    amount: billObj.total,
+                    category: 'Kirana',
+                    mode: 'UPI',
+                    sourceRefId: billObj.id,
+                    note: `[Order Code #${ord.code}] Counter Bill (${billObj.items.length} items)`,
+                    dedupeKey: `code_bill_${billObj.id}`,
+                    notifyOnDuplicate: false,
+                    silentSuccess: true
+                });
+                saveState();
+                showToast(`Order #${ord.code} finalized (₹${billObj.total.toLocaleString('en-IN')}) & saved to History!`);
+            }
+
+            function downloadSixDigitCodeBillPdf(billOverride = null) {
+                const src = billOverride || _loadedCounterOrder;
+                if (!src || !Array.isArray(src.items) || src.items.length === 0) {
+                    showToast('Load or finalize a 6-digit code bill first', 'error');
+                    return;
+                }
+                const total = src.items.reduce((s, it) => s + ((Number(it.qty) || 1) * (Number(it.rate) || 0)), 0);
+                const storeUpi = appState.merchantUpi || appState.userProfile?.upi || 'store@upi';
+                const invNo = `CODE-${src.code}`;
+                document.getElementById('invoice-header-pill-badge').textContent = `6-DIGIT ORDER CODE BILL (#${src.code})`;
+                document.getElementById('invoice-bill-no').textContent = invNo;
+                document.getElementById('invoice-bill-date').textContent = `Date: ${new Date().toLocaleDateString('en-IN')}`;
+                document.getElementById('invoice-billed-to-lbl').textContent = 'CUSTOMER ORDER CODE';
+                document.getElementById('invoice-billed-user-name').textContent = `${src.customerName || 'Customer'} (Code: ${src.code})`;
+                document.getElementById('invoice-billed-user-phone').textContent = '';
+                document.getElementById('invoice-category-sub-lbl').textContent = `Shopkeeper Counter Verified Bill • ${src.items.length} Items`;
+                document.getElementById('invoice-payment-target-lbl').textContent = 'SHOP UPI TARGET';
+                document.getElementById('invoice-merchant-upi-display').textContent = storeUpi;
+                document.getElementById('invoice-bill-grand-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+                document.getElementById('invoice-dynamic-upi-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(`upi://pay?pa=${storeUpi}&pn=ShopCounter&am=${total.toFixed(2)}&cu=INR`)}`;
+                document.getElementById('invoice-items-body').innerHTML = src.items.slice(0, 10).map((it, idx) => {
+                    const lineTot = Number(((Number(it.qty) || 1) * (Number(it.rate) || 0)).toFixed(2));
+                    return `<tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 8px 14px;">${idx + 1}</td>
+                        <td style="padding: 8px 14px; font-weight: 700;">${it.name} @ ₹${Number(it.rate || 0)}</td>
+                        <td style="padding: 8px 14px; text-align: center;">${it.qty} ${it.unit || 'Kg'}</td>
+                        <td style="padding: 8px 14px; text-align: right; font-weight: 800;">₹${lineTot.toLocaleString('en-IN')}</td>
+                    </tr>`;
+                }).join('');
+                exportElementToFile('grocery-invoice-slip', `NeoKhata_OrderBill_${src.code}`, 'pdf');
+            }
+
+            // ---------------- 5. MILK LEDGER BULK CSV & EXCEL IMPORT (.CSV, .XLSX, .XLS) ----------------
+            function openMilkImportModal() {
+                const md = ensureMilkDataState();
+                const sel = document.getElementById('nk-milk-import-customer');
+                if (sel) {
+                    sel.innerHTML = md.customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+                }
+                _milkImportRows = [];
+                document.getElementById('nk-milk-import-summary').textContent = '0 rows ready';
+                document.getElementById('nk-milk-import-modal')?.classList.replace('hidden', 'flex');
+            }
+
+            function closeMilkImportModal() {
+                document.getElementById('nk-milk-import-modal')?.classList.replace('flex', 'hidden');
+            }
+
+            async function handleMilkImportFile(e) {
+                const file = e.target?.files?.[0];
+                if (!file) return;
+                e.target.value = '';
+                try {
+                    const nameLower = file.name.toLowerCase();
+                    let rawMatrix = [];
+                    if (nameLower.endsWith('.csv')) {
+                        const text = await file.text();
+                        rawMatrix = text.split(/\r?\n/).filter(Boolean).map(line => line.split(',').map(cell => cell.replace(/^"|"$/g, '').trim()));
+                    } else {
+                        await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+                        const buf = await file.arrayBuffer();
+                        const wb = window.XLSX.read(buf, { type: 'array' });
+                        const firstSheet = wb.Sheets[wb.SheetNames[0]];
+                        rawMatrix = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, raw: false });
+                    }
+                    parseMilkImportMatrix(rawMatrix);
+                } catch (err) {
+                    showToast('Unable to read file — check CSV/Excel format', 'error');
+                }
+            }
+
+            function parseMilkImportMatrix(matrix) {
+                if (!Array.isArray(matrix) || matrix.length === 0) return;
+                const firstRowJoined = (matrix[0] || []).join(' ').toLowerCase();
+                const startIdx = /date|shift|rate|qty|quantity|total|liter/.test(firstRowJoined) ? 1 : 0;
+                const parsed = [];
+
+                for (let i = startIdx; i < matrix.length; i++) {
+                    const r = matrix[i];
+                    if (!Array.isArray(r) || r.length < 3) continue;
+                    const date = normalizeToIsoYmd(r[0]);
+                    const shiftRaw = String(r[1] || 'Morning').trim();
+                    const shift = /even|sham|pm/i.test(shiftRaw) ? 'Evening' : 'Morning';
+                    const rate = parseFloat(String(r[2] || '0').replace(/[^\d.]/g, '')) || 0;
+                    const qty = parseFloat(String(r[3] || '0').replace(/[^\d.]/g, '')) || 0;
+                    const rawTot = parseFloat(String(r[4] || '0').replace(/[^\d.]/g, '')) || 0;
+                    const total = rawTot > 0 ? Number(rawTot.toFixed(2)) : Number((qty * rate).toFixed(2));
+                    if (qty > 0 && rate > 0) {
+                        parsed.push({ date, shift, rate, qty, total, selected: true });
+                    }
+                }
+
+                parsed.sort((a, b) => parseFlexibleDateMs(b.date) - parseFlexibleDateMs(a.date));
+                _milkImportRows = parsed;
+                renderMilkImportPreviewTable();
+            }
+
+            function renderMilkImportPreviewTable() {
+                const box = document.getElementById('nk-milk-import-preview-box');
+                const sumEl = document.getElementById('nk-milk-import-summary');
+                if (!box) return;
+                const selectedCount = _milkImportRows.filter(r => r.selected).length;
+                if (sumEl) sumEl.textContent = `${selectedCount} of ${_milkImportRows.length} rows selected`;
+                box.innerHTML = _milkImportRows.length ? `
+                    <div class="overflow-x-auto rounded-2xl border border-neutral-200 dark:border-neutral-800 max-h-64">
+                        <table class="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                                <tr class="bg-neutral-100 dark:bg-neutral-800 font-black uppercase text-[9.5px]">
+                                    <th class="p-2">Select</th>
+                                    <th class="p-2">Date (Newest First)</th>
+                                    <th class="p-2">Shift</th>
+                                    <th class="p-2">Rate (₹)</th>
+                                    <th class="p-2">Quantity (L)</th>
+                                    <th class="p-2 text-right">Total (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                ${_milkImportRows.map((r, idx) => `
+                                    <tr>
+                                        <td class="p-2"><input type="checkbox" ${r.selected ? 'checked' : ''} onchange="NeoKhataMasterSuiteAddon.toggleMilkImportRow(${idx}, this.checked)" class="accent-cyan-600"></td>
+                                        <td class="p-2 font-bold">${r.date}</td>
+                                        <td class="p-2">${r.shift}</td>
+                                        <td class="p-2">₹${r.rate}</td>
+                                        <td class="p-2 font-bold text-blue-600">${r.qty} L</td>
+                                        <td class="p-2 text-right font-black text-emerald-600">₹${r.total}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                ` : '<div class="p-4 text-center text-rose-500 font-bold">No valid rows found. Ensure columns are: Date, Shift, Rate, Quantity, Total.</div>';
+            }
+
+            function toggleMilkImportRow(idx, checked) {
+                if (_milkImportRows[idx]) _milkImportRows[idx].selected = !!checked;
+                renderMilkImportPreviewTable();
+            }
+
+            function commitMilkBulkImport() {
+                const md = ensureMilkDataState();
+                const custId = document.getElementById('nk-milk-import-customer')?.value || md.customers[0]?.id;
+                const chosen = _milkImportRows.filter(r => r.selected);
+                if (!custId || chosen.length === 0) {
+                    showToast('Select a customer and at least 1 row to import', 'error');
+                    return;
+                }
+                const cust = md.customers.find(c => c.id === custId);
+                chosen.forEach((r, idx) => {
+                    const entryId = `me_imp_${Date.now()}_${idx}`;
+                    md.entries.unshift({
+                        id: entryId,
+                        customerId: custId,
+                        date: r.date,
+                        shift: r.shift,
+                        liters: r.qty,
+                        rate: r.rate,
+                        total: r.total
+                    });
+                    const histRes = logUnifiedAutoHistoryEntry({
+                        section: 'milk',
+                        type: 'income',
+                        amount: r.total,
+                        category: 'Milk Income',
+                        mode: 'UPI',
+                        sourceRefId: entryId,
+                        note: `[Imported Milk - ${cust ? cust.name : 'Customer'}] ${r.qty}L (${r.shift}) @ ₹${r.rate}`,
+                        dedupeKey: `milk_imp_${custId}_${r.date}_${r.shift}_${idx}_${Date.now()}`,
+                        notifyOnDuplicate: false,
+                        silentSuccess: true
+                    });
+                    if (histRes?.tx) histRes.tx.date = new Date(`${r.date}T12:00:00`).toISOString();
+                });
+
+                sortNewestDatesFirstAllCollections();
+                saveState();
+                updateAll();
+                closeMilkImportModal();
+                showToast(`Imported ${chosen.length} milk entries (newest dates sorted at top)!`);
+            }
+
+            // ---------------- 6. INJECT UI CONTROLS NON-INTRUSIVELY ----------------
+            function injectAdditiveControls() {
+                try {
+                    // A. Header Voice Command & Camera Scan Quick Buttons
+                    const privacyBtn = document.getElementById('header-privacy-toggle-btn');
+                    if (privacyBtn && !document.getElementById('nk-header-voice-btn')) {
+                        const voiceBtn = document.createElement('button');
+                        voiceBtn.id = 'nk-header-voice-btn';
+                        voiceBtn.type = 'button';
+                        voiceBtn.title = 'Voice Chat & Voice Add/Subtract Command';
+                        voiceBtn.className = 'w-10 h-10 rounded-2xl bg-indigo-600/15 hover:bg-indigo-600 text-indigo-600 hover:text-white transition flex items-center justify-center shadow-sm border border-indigo-500/25 active:scale-95';
+                        voiceBtn.innerHTML = '<i class="fa-solid fa-microphone text-sm"></i>';
+                        voiceBtn.onclick = startGlobalVoiceCommand;
+                        privacyBtn.parentNode.insertBefore(voiceBtn, privacyBtn);
+
+                        const camBtn = document.createElement('button');
+                        camBtn.id = 'nk-header-cam-btn';
+                        camBtn.type = 'button';
+                        camBtn.title = 'Camera Scan / Photo Capture with Confirmation';
+                        camBtn.className = 'w-10 h-10 rounded-2xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-600 hover:text-white transition flex items-center justify-center shadow-sm border border-emerald-500/25 active:scale-95';
+                        camBtn.innerHTML = '<i class="fa-solid fa-camera text-sm"></i>';
+                        camBtn.onclick = () => openCameraScanModal('dashboard');
+                        privacyBtn.parentNode.insertBefore(camBtn, voiceBtn);
+                    }
+
+                    // B. AI Chat Modal Mic Button next to Send Button
+                    const aiSendBtn = document.getElementById('kf-ai-send-btn');
+                    if (aiSendBtn && !document.getElementById('nk-ai-mic-btn')) {
+                        const micBtn = document.createElement('button');
+                        micBtn.id = 'nk-ai-mic-btn';
+                        micBtn.type = 'button';
+                        micBtn.title = 'Speak to Akanksha / Amit';
+                        micBtn.className = 'w-10 h-10 rounded-2xl bg-indigo-600/15 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center transition flex-shrink-0';
+                        micBtn.innerHTML = '<i class="fa-solid fa-microphone text-xs"></i>';
+                        micBtn.onclick = startGlobalVoiceCommand;
+                        aiSendBtn.parentNode.insertBefore(micBtn, aiSendBtn);
+                    }
+
+                    // C. Milk Ledger Import (.CSV / .XLSX / .XLS) & Camera Scan Buttons
+                    const milkEntriesBadge = document.getElementById('milk-entries-count-badge');
+                    if (milkEntriesBadge && !document.getElementById('nk-milk-import-trigger-btn')) {
+                        const toolbar = milkEntriesBadge.closest('.flex.flex-col')?.querySelector('.flex.items-center.gap-2.w-full');
+                        if (toolbar) {
+                            const impBtn = document.createElement('button');
+                            impBtn.id = 'nk-milk-import-trigger-btn';
+                            impBtn.type = 'button';
+                            impBtn.className = 'px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition shadow-sm flex items-center gap-1.5 active:scale-95';
+                            impBtn.innerHTML = '<i class="fa-solid fa-file-import"></i> <span>Import</span>';
+                            impBtn.onclick = openMilkImportModal;
+                            toolbar.insertBefore(impBtn, toolbar.firstChild);
+
+                            const milkCamBtn = document.createElement('button');
+                            milkCamBtn.type = 'button';
+                            milkCamBtn.className = 'px-3.5 py-2.5 rounded-2xl bg-cyan-600 hover:bg-cyan-700 text-white font-black text-xs transition shadow-sm flex items-center gap-1.5 active:scale-95';
+                            milkCamBtn.innerHTML = '<i class="fa-solid fa-camera"></i> <span>Scan Slip</span>';
+                            milkCamBtn.onclick = () => openCameraScanModal('milk');
+                            toolbar.insertBefore(milkCamBtn, impBtn);
+                        }
+                    }
+
+                    // D. Shopping 6-Digit Timed Order Code & Shopkeeper Counter Lookup Bar
+                    const grocForm = document.getElementById('grocery-add-form');
+                    if (grocForm && !document.getElementById('nk-shopping-6digit-counter-bar')) {
+                        const bar = document.createElement('div');
+                        bar.id = 'nk-shopping-6digit-counter-bar';
+                        bar.className = 'p-4 rounded-2xl bg-gradient-to-r from-emerald-50/90 via-white to-indigo-50/90 dark:from-emerald-950/35 dark:via-neutral-900 dark:to-indigo-950/35 border border-emerald-300/80 dark:border-emerald-800/60 mb-6 space-y-3 text-xs';
+                        bar.innerHTML = `
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-center">
+                                <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 border border-emerald-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-[9.5px] font-black uppercase text-emerald-700 dark:text-emerald-300">Customer 6-Digit Order Code</span>
+                                            <span id="nk-shop-order-timer" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 font-mono text-[9.5px] font-black">30m 00s</span>
+                                        </div>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span id="nk-shop-order-code" class="font-mono text-xl font-black tracking-[0.22em] text-neutral-900 dark:text-white select-all">000000</span>
+                                            <select onchange="NeoKhataMasterSuiteAddon.setShoppingOrderCodeDuration(this.value)" class="px-2 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border text-[10px] font-bold">
+                                                <option value="10">10 Mins</option>
+                                                <option value="30" selected>30 Mins</option>
+                                                <option value="60">1 Hour</option>
+                                                <option value="180">3 Hours</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="NeoKhataMasterSuiteAddon.rotateShoppingOrderCode(true)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px]"><i class="fa-solid fa-rotate mr-1"></i>New Code</button>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 border border-indigo-200 dark:border-neutral-800 space-y-1.5">
+                                    <span class="text-[9.5px] font-black uppercase text-indigo-700 dark:text-indigo-300 block">Shopkeeper Counter Lookup (Enter Customer's 6-Digit Code)</span>
+                                    <div class="flex items-center gap-2">
+                                        <input type="text" id="nk-shop-counter-search" maxlength="6" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,6)" placeholder="6-digit code (0-9)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border font-mono text-xs font-black tracking-[0.2em]">
+                                        <button type="button" onclick="NeoKhataMasterSuiteAddon.lookupShopkeeperCounterCode()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs">Load Bill</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="nk-shop-counter-loaded-panel" class="hidden p-3.5 rounded-xl bg-emerald-50/70 dark:bg-neutral-900 border-2 border-emerald-500/50 space-y-2.5"></div>
+                        `;
+                        grocForm.parentNode.insertBefore(bar, grocForm);
+                    }
+                } catch (e) {}
+            }
+
+            // Wrap saveState so newest dates are always sorted to the top across all ledgers
+            const origSaveState = window.saveState;
+            if (typeof origSaveState === 'function' && !origSaveState._dateSortedWrapped) {
+                window.saveState = function(immediateSync = false) {
+                    sortNewestDatesFirstAllCollections();
+                    publishShoppingCodeSnapshot();
+                    return origSaveState.call(this, immediateSync);
+                };
+                window.saveState._dateSortedWrapped = true;
+            }
+
+            function init() {
+                sortNewestDatesFirstAllCollections();
+                injectAdditiveControls();
+                ensureShoppingCounterState();
+                publishShoppingCodeSnapshot();
+                updateShoppingCodeUi();
+                if (_shopCodeTicker) clearInterval(_shopCodeTicker);
+                _shopCodeTicker = setInterval(updateShoppingCodeUi, 1000);
+            }
+
+            return {
+                init,
+                openCameraScanModal,
+                closeCameraScanModal,
+                toggleScanFieldsByTarget,
+                recalcScanTotal,
+                startLiveCamera,
+                stopCameraStream,
+                captureCameraFrame,
+                handleCapturedPhotoFile,
+                confirmAndCommitScannedEntry,
+                startGlobalVoiceCommand,
+                setShoppingOrderCodeDuration,
+                rotateShoppingOrderCode,
+                lookupShopkeeperCounterCode,
+                updateCounterLine,
+                clearLoadedCounterOrder,
+                finalizeSixDigitCounterBill,
+                downloadSixDigitCodeBillPdf,
+                openMilkImportModal,
+                closeMilkImportModal,
+                handleMilkImportFile,
+                toggleMilkImportRow,
+                commitMilkBulkImport
+            };
+        })();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (typeof NeoKhataMasterSuiteAddon !== 'undefined') NeoKhataMasterSuiteAddon.init();
+            }, 150);
         });
     </script>
 </body>
