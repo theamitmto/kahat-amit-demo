@@ -1508,10 +1508,7 @@
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-black uppercase">1,300+ Kirana Catalog</span>
                             <span class="text-xs font-bold text-neutral-600 dark:text-neutral-300">Tap item to choose Qty &amp; Unit</span>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="scrollProductSlider(-260)" class="w-7 h-7 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs flex items-center justify-center hover:border-primary-500"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" onclick="scrollProductSlider(260)" class="w-7 h-7 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs flex items-center justify-center hover:border-primary-500"><i class="fa-solid fa-chevron-right"></i></button>
-                        </div>
+                        <span class="text-[10px] font-bold text-neutral-400">Scroll vertically for more</span>
                     </div>
 
                     <div id="catalog-category-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
@@ -1527,7 +1524,7 @@
                         <button type="button" onclick="filterSliderCategory('पर्सनल केयर')" class="cat-chip-btn px-2.5 py-1 rounded-xl text-[10px] font-bold whitespace-nowrap bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 transition">🧴 पर्सनल केयर</button>
                     </div>
 
-                    <div id="product-cards-slider" class="grid grid-flow-col auto-cols-[145px] sm:auto-cols-[165px] gap-2.5 overflow-x-auto snap-x pb-1"></div>
+                    <div id="product-cards-slider" onscroll="handleCatalogGridVerticalScroll(this)" class="grid grid-cols-2 gap-2.5 max-h-[345px] sm:max-h-[365px] overflow-y-auto overflow-x-hidden pr-1 pb-1"></div>
                 </div>
 
                 <!-- Add Item Form with Live Search Autocomplete -->
@@ -4758,6 +4755,57 @@
                 </select>
             </div>
 
+            <!-- Inline Full Product Editor inside View Catalog -->
+            <form id="view-catalog-inline-edit-form" onsubmit="saveInlineViewCatalogEdit(event)" class="hidden p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-300 dark:border-amber-800/70 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10.5px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i> Full Edit Catalog Product
+                    </span>
+                    <button type="button" onclick="cancelInlineViewCatalogEdit()" class="text-[10px] font-bold text-neutral-500 hover:text-rose-600">Cancel</button>
+                </div>
+                <input type="hidden" id="vc-edit-id" value="">
+                <input type="hidden" id="vc-edit-orig-name" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <div class="sm:col-span-4">
+                        <label class="block text-[9px] font-black uppercase text-neutral-500 mb-0.5">Product Name *</label>
+                        <input type="text" id="vc-edit-name" required class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-[9px] font-black uppercase text-neutral-500 mb-0.5">Category (Existing or New) *</label>
+                        <input type="text" id="vc-edit-cat" list="unlimited-kirana-categories-datalist" required class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[9px] font-black uppercase text-neutral-500 mb-0.5">Price / Rate (₹) *</label>
+                        <input type="number" step="any" min="0" id="vc-edit-price" required class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-black text-emerald-600">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-[9px] font-black uppercase text-neutral-500 mb-0.5">Default Unit</label>
+                        <select id="vc-edit-unit" class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                            <option value="Kg">Kilogram (Kg)</option>
+                            <option value="Grams (gm)">Gram (gm)</option>
+                            <option value="Packets">Packet</option>
+                            <option value="Pieces (pcs)">Piece (pcs)</option>
+                            <option value="Litre (L)">Litre (L)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                    <div class="sm:col-span-3">
+                        <label class="block text-[9px] font-black uppercase text-neutral-500 mb-0.5">Default Qty</label>
+                        <input type="number" step="any" min="0.01" id="vc-edit-qty" value="1" class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                    </div>
+                    <div class="sm:col-span-6">
+                        <label class="block text-[9px] font-black uppercase text-neutral-500 mb-0.5">Optional Note / Brand / SKU</label>
+                        <input type="text" id="vc-edit-note" placeholder="Optional note, brand, or SKU..." class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-medium">
+                    </div>
+                    <div class="sm:col-span-3 pt-3.5">
+                        <button type="submit" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-check"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+            </form>
+
             <div id="view-custom-catalog-items-list" class="space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
         </div>
     </div>
@@ -6174,18 +6222,30 @@
                 name: c.name,
                 cat: c.cat || 'Custom',
                 unit: c.unit || 'Kg',
+                defaultQty: Number(c.defaultQty) || 1,
                 price: Number(c.price) || 0,
                 note: c.note || '',
                 icon: '⭐',
                 isUserCustom: true
             }));
-            return [...customItems, ...KIRANA_CATALOG];
+            const customNameSet = new Set(customItems.map(c => c.name.toLowerCase()));
+            const overrides = (appState.catalogItemOverrides && typeof appState.catalogItemOverrides === 'object') ? appState.catalogItemOverrides : {};
+            const baseItems = KIRANA_CATALOG
+                .filter(b => !customNameSet.has(b.name.toLowerCase()))
+                .map(b => {
+                    const ov = overrides[b.name];
+                    return ov ? { ...b, ...ov } : b;
+                });
+            return [...customItems, ...baseItems];
         }
 
         function getAllUnlimitedCatalogCategories() {
             const set = new Set(Object.keys(KIRANA_BASE_SEEDS));
             ensureCustomShopCatalogState().forEach(c => {
                 if (c && c.cat && String(c.cat).trim()) set.add(String(c.cat).trim());
+            });
+            Object.values(appState.catalogItemOverrides || {}).forEach(ov => {
+                if (ov && ov.cat && String(ov.cat).trim()) set.add(String(ov.cat).trim());
             });
             return Array.from(set);
         }
@@ -6305,7 +6365,106 @@
         }
 
         function closeViewCustomCatalogModal() {
+            cancelInlineViewCatalogEdit();
             document.getElementById('view-custom-catalog-modal')?.classList.replace('flex', 'hidden');
+        }
+
+        function openInlineViewCatalogEdit(itemId, encodedName) {
+            const origName = decodeURIComponent(encodedName || '');
+            const merged = getMergedPriorityCatalog();
+            const item = (itemId ? merged.find(x => x.id === itemId) : null) || merged.find(x => x.name === origName);
+            if (!item) return;
+
+            syncUnlimitedCategoriesUi();
+            const form = document.getElementById('view-catalog-inline-edit-form');
+            if (!form) return;
+            form.classList.remove('hidden');
+            document.getElementById('vc-edit-id').value = item.id || '';
+            document.getElementById('vc-edit-orig-name').value = item.name || origName;
+            document.getElementById('vc-edit-name').value = item.name || '';
+            document.getElementById('vc-edit-cat').value = item.cat || 'Custom';
+            document.getElementById('vc-edit-price').value = getCatalogEffectivePrice(item);
+            document.getElementById('vc-edit-unit').value = item.unit || 'Kg';
+            document.getElementById('vc-edit-qty').value = Number(item.defaultQty) || 1;
+            document.getElementById('vc-edit-note').value = item.note || '';
+            form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            document.getElementById('vc-edit-name')?.focus();
+        }
+
+        function cancelInlineViewCatalogEdit() {
+            const form = document.getElementById('view-catalog-inline-edit-form');
+            if (form) form.classList.add('hidden');
+            if (document.getElementById('vc-edit-id')) document.getElementById('vc-edit-id').value = '';
+            if (document.getElementById('vc-edit-orig-name')) document.getElementById('vc-edit-orig-name').value = '';
+        }
+
+        function saveInlineViewCatalogEdit(e) {
+            e.preventDefault();
+            const customList = ensureCustomShopCatalogState();
+            const editId = (document.getElementById('vc-edit-id')?.value || '').trim();
+            const origName = (document.getElementById('vc-edit-orig-name')?.value || '').trim();
+            const name = (document.getElementById('vc-edit-name')?.value || '').trim();
+            const cat = (document.getElementById('vc-edit-cat')?.value || '').trim() || 'Custom';
+            const price = Math.max(0, parseFloat(document.getElementById('vc-edit-price')?.value) || 0);
+            const unit = document.getElementById('vc-edit-unit')?.value || 'Kg';
+            const defaultQty = Math.max(0.01, parseFloat(document.getElementById('vc-edit-qty')?.value) || 1);
+            const note = (document.getElementById('vc-edit-note')?.value || '').trim();
+            if (!name || !cat) return;
+
+            if (!appState.customCatalogPrices || typeof appState.customCatalogPrices !== 'object') {
+                appState.customCatalogPrices = {};
+            }
+            if (!appState.catalogItemOverrides || typeof appState.catalogItemOverrides !== 'object') {
+                appState.catalogItemOverrides = {};
+            }
+
+            const existingCustomIdx = editId
+                ? customList.findIndex(x => x.id === editId)
+                : customList.findIndex(x => x.name === origName);
+
+            if (existingCustomIdx >= 0) {
+                const prevName = customList[existingCustomIdx].name;
+                if (prevName && prevName !== name) delete appState.customCatalogPrices[prevName];
+                customList[existingCustomIdx] = {
+                    ...customList[existingCustomIdx],
+                    name,
+                    cat,
+                    price,
+                    unit,
+                    defaultQty,
+                    note
+                };
+            } else {
+                // Promote edited base catalog product into priority custom catalog so full changes persist
+                if (origName && origName !== name) {
+                    appState.catalogItemOverrides[origName] = { name, cat, price, unit, defaultQty, note };
+                    delete appState.customCatalogPrices[origName];
+                }
+                customList.unshift({
+                    id: `ccat_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+                    name,
+                    cat,
+                    price,
+                    unit,
+                    defaultQty,
+                    note,
+                    createdAt: new Date().toISOString()
+                });
+            }
+            appState.customCatalogPrices[name] = price;
+
+            cancelInlineViewCatalogEdit();
+            saveState();
+            const sel = document.getElementById('view-catalog-category-filter');
+            if (sel) {
+                const prevFilter = sel.value;
+                const cats = getAllUnlimitedCatalogCategories();
+                sel.innerHTML = `<option value="ALL">All Categories (${cats.length})</option>` + cats.map(c => `<option value="${String(c).replace(/"/g, '&quot;')}">${c}</option>`).join('');
+                if (cats.includes(prevFilter) || prevFilter === 'ALL') sel.value = prevFilter;
+            }
+            renderGrocery();
+            renderViewCustomCatalogModalList();
+            showToast(`Saved "${name}" (${cat}) in Catalog!`);
         }
 
         function renderViewCustomCatalogModalList() {
@@ -6323,6 +6482,8 @@
             box.innerHTML = filtered.slice(0, 80).map(item => {
                 const effPrice = getCatalogEffectivePrice(item);
                 const escapedName = item.name.replace(/'/g, "\\'");
+                const encodedName = encodeURIComponent(item.name);
+                const defQty = Number(item.defaultQty) || 1;
                 return `
                     <div class="p-3 rounded-2xl ${item.isUserCustom ? 'bg-amber-50/70 dark:bg-amber-950/25 border-amber-300/80 dark:border-amber-800/60' : 'bg-neutral-100/80 dark:bg-neutral-800/80 border-neutral-200 dark:border-neutral-700'} border flex items-center justify-between gap-2 text-xs">
                         <div class="min-w-0 flex-1">
@@ -6330,13 +6491,13 @@
                                 ${item.isUserCustom ? '<span class="px-1.5 py-0.5 rounded bg-amber-500 text-white text-[9px] font-black uppercase">★ Priority</span>' : ''}
                                 <span class="font-black text-neutral-900 dark:text-white truncate">${item.icon} ${item.name}</span>
                             </div>
-                            <div class="text-[10px] text-neutral-500 mt-0.5">Category: <strong>${item.cat}</strong> • ₹${effPrice} / ${item.unit}${item.note ? ` • ${item.note}` : ''}</div>
+                            <div class="text-[10px] text-neutral-500 mt-0.5">Category: <strong>${item.cat}</strong> • ₹${effPrice} / ${defQty > 1 ? `${defQty} ` : ''}${item.unit}${item.note ? ` • ${item.note}` : ''}</div>
                         </div>
                         <div class="flex items-center gap-1.5 flex-shrink-0">
-                            <button type="button" onclick="closeViewCustomCatalogModal(); prepareCatalogItemForSelection('${escapedName}', '${item.unit}', ${effPrice})" class="px-3 py-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-black text-[10px]">+ Checklist</button>
+                            <button type="button" onclick="closeViewCustomCatalogModal(); prepareCatalogItemForSelection('${escapedName}', '${item.unit}', ${effPrice}, ${defQty})" class="px-3 py-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-black text-[10px]">+ Checklist</button>
+                            <button type="button" onclick="openInlineViewCatalogEdit('${item.id || ''}', '${encodedName}')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-800 dark:text-amber-200 hover:text-white font-black text-[10px] transition" title="Edit Product"><i class="fa-solid fa-pen mr-1"></i>Edit</button>
                             ${item.isUserCustom ? `
-                                <button type="button" onclick="editUserCustomCatalogProduct('${item.id}')" class="p-1.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300" title="Edit"><i class="fa-solid fa-pen"></i></button>
-                                <button type="button" onclick="deleteUserCustomCatalogProduct('${item.id}')" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-600" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                                <button type="button" onclick="deleteUserCustomCatalogProduct('${item.id}')" class="p-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-600 text-rose-600 hover:text-white transition" title="Delete"><i class="fa-solid fa-trash"></i></button>
                             ` : ''}
                         </div>
                     </div>
@@ -6417,12 +6578,20 @@
             sliderVisibleLimit = 48;
             syncUnlimitedCategoriesUi();
             renderProductSlider();
+            const box = document.getElementById('product-cards-slider');
+            if (box) box.scrollTop = 0;
+        }
+        function handleCatalogGridVerticalScroll(box) {
+            if (!box) return;
+            if (box.scrollTop + box.clientHeight >= box.scrollHeight - 120) {
+                loadMoreSliderProducts();
+            }
         }
         function scrollProductSlider(dx) {
             const box = document.getElementById('product-cards-slider');
             if (!box) return;
-            box.scrollBy({ left: dx, behavior: 'smooth' });
-            if (dx > 0 && box.scrollLeft + box.clientWidth >= box.scrollWidth - 320) {
+            box.scrollBy({ top: dx, behavior: 'smooth' });
+            if (dx > 0 && box.scrollTop + box.clientHeight >= box.scrollHeight - 120) {
                 loadMoreSliderProducts();
             }
         }
@@ -6462,37 +6631,38 @@
             box.innerHTML = slice.map(item => {
                 const effPrice = getCatalogEffectivePrice(item);
                 const escapedName = item.name.replace(/'/g, "\\'");
+                const defQty = Number(item.defaultQty) || 1;
                 return `
-                <div onclick="quickAddCatalogProduct('${escapedName}', '${item.unit}', getCatalogEffectivePrice({name: '${escapedName}', price: ${item.price}}))" class="p-3 rounded-2xl ${item.isUserCustom ? 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-400/70' : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800'} border hover:border-primary-500 text-left snap-start transition shadow-2xs flex flex-col justify-between gap-1.5 cursor-pointer group">
+                <div onclick="quickAddCatalogProduct('${escapedName}', '${item.unit}', getCatalogEffectivePrice({name: '${escapedName}', price: ${item.price}}))" class="min-w-0 p-2.5 sm:p-3 rounded-2xl ${item.isUserCustom ? 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-400/70' : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800'} border hover:border-primary-500 text-left transition shadow-2xs flex flex-col justify-between gap-1.5 cursor-pointer group">
                     <div class="flex items-center justify-between gap-1">
-                        <span class="text-lg">${item.icon}</span>
-                        <div onclick="event.stopPropagation()" class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-400/40 focus-within:border-primary-500" title="Edit Catalog Price (₹)">
+                        <span class="text-base sm:text-lg flex-shrink-0">${item.icon}</span>
+                        <div onclick="event.stopPropagation()" class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-400/40 focus-within:border-primary-500 min-w-0" title="Edit Catalog Price (₹)">
                             <span class="text-[10px] font-black text-emerald-700 dark:text-emerald-300">₹</span>
-                            <input type="number" step="any" min="0" value="${effPrice}" onchange="updateCatalogCustomPrice('${escapedName}', this.value)" class="w-11 bg-transparent text-right text-[11px] font-black text-emerald-700 dark:text-emerald-300 focus:outline-none">
+                            <input type="number" step="any" min="0" value="${effPrice}" onchange="updateCatalogCustomPrice('${escapedName}', this.value)" class="w-10 sm:w-11 bg-transparent text-right text-[11px] font-black text-emerald-700 dark:text-emerald-300 focus:outline-none">
                             <i class="fa-solid fa-pen text-[8px] text-emerald-600/70"></i>
                         </div>
                     </div>
-                    <div class="text-xs font-extrabold text-neutral-900 dark:text-white line-clamp-2 leading-snug">${item.name}</div>
+                    <div class="text-xs font-extrabold text-neutral-900 dark:text-white line-clamp-2 leading-snug break-words">${item.name}</div>
                     <div class="flex items-center justify-between text-[10px] text-neutral-400 pt-0.5">
-                        <span>1 ${item.unit}</span>
-                        <span class="font-extrabold text-primary-600 group-hover:underline">+ Add</span>
+                        <span class="truncate">${defQty} ${item.unit}</span>
+                        <span class="font-extrabold text-primary-600 group-hover:underline flex-shrink-0">+ Add</span>
                     </div>
                 </div>
             `;
             }).join('') + (hasMore ? `
-                <button type="button" onclick="loadMoreSliderProducts()" class="p-3 rounded-2xl bg-primary-50/80 dark:bg-primary-950/50 border border-primary-300 dark:border-primary-800 text-center snap-start transition flex flex-col items-center justify-center gap-1 text-primary-700 dark:text-primary-300 font-black text-xs">
-                    <i class="fa-solid fa-angles-right text-base"></i>
-                    <span>Load More</span>
-                    <span class="text-[9px] font-bold opacity-75">(${list.length - slice.length} left)</span>
+                <button type="button" onclick="loadMoreSliderProducts()" class="col-span-2 py-2.5 px-3 rounded-2xl bg-primary-50/80 dark:bg-primary-950/50 border border-primary-300 dark:border-primary-800 text-center transition flex items-center justify-center gap-2 text-primary-700 dark:text-primary-300 font-black text-xs">
+                    <i class="fa-solid fa-angles-down"></i>
+                    <span>Load More Products (${list.length - slice.length} remaining)</span>
                 </button>
             ` : '');
         }
         function quickAddCatalogProduct(name, unit, price) {
             const catalogItem = getMergedPriorityCatalog().find(c => c.name === name);
             const unitRate = catalogItem ? getCatalogEffectivePrice(catalogItem) : Math.max(0, Number(price) || 0);
-            prepareCatalogItemForSelection(name, unit, unitRate);
+            const defQty = catalogItem ? (Number(catalogItem.defaultQty) || 1) : 1;
+            prepareCatalogItemForSelection(name, unit, unitRate, defQty);
         }
-        function prepareCatalogItemForSelection(name, unit, unitRate) {
+        function prepareCatalogItemForSelection(name, unit, unitRate, defaultQty = 1) {
             pendingCatalogDraft = {
                 name,
                 unit: unit || 'Kg',
@@ -6503,7 +6673,7 @@
             const unitSel = document.getElementById('grocery-unit');
             const clearBtn = document.getElementById('grocery-clear-btn');
             if (nameInp) nameInp.value = name;
-            if (qtyInp && (!qtyInp.value || Number(qtyInp.value) <= 0)) qtyInp.value = '1';
+            if (qtyInp) qtyInp.value = String(Math.max(0.01, Number(defaultQty) || 1));
             if (unitSel && unit) unitSel.value = unit;
             if (clearBtn) clearBtn.classList.remove('hidden');
             closeKiranaDropdown();
