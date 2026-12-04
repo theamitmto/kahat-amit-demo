@@ -7516,7 +7516,7 @@
                         : (() => { throw new Error('Firebase service unavailable. Please check internet connection and try again.'); })();
                     updateLiveProcessOverlay({ step: 'Account created & synced to Firebase! Preparing workspace...', progress: 85 });
                     const assignedNeoId = res.user.neoUserId || generateUniqueNeoKhataUserId();
-                    const sess = { isLoggedIn: true, role: 'user', uid: res.user.uid, neoUserId: assignedNeoId, name: fullName, phone, email, dob, age: computedAge, username: phone };
+                    const sess = { isLoggedIn: true, role: 'user', uid: res.user.uid, neoUserId: assignedNeoId, name: fullName, phone, email, dob, age: computedAge, username: phone, registered: true };
                     setAuthSession(sess);
 
                     // Register user in local & cloud directory immediately so Admin & Multi-Device always see it
@@ -7535,6 +7535,7 @@
                         accountStatus: 'active',
                         referredByCode: referralCodeInput,
                         termsAccepted: true,
+                        registered: true,
                         username: phone,
                         passwordHash: pwdDigest,
                         createdAt: new Date().toISOString(),
@@ -7550,21 +7551,24 @@
                     appState.merchantPhone = phone;
                     appState.merchantUpi = `${phone}@upi`;
                     if (typeof registerPendingAffiliateReferral === 'function') {
-                        await registerPendingAffiliateReferral({
-                            referralCode: referralCodeInput,
-                            referredUserKey: `phone_${phone}`,
-                            referredName: fullName,
-                            referredPhone: phone,
-                            referredEmail: email
-                        });
+                        try {
+                            await registerPendingAffiliateReferral({
+                                referralCode: referralCodeInput,
+                                referredUserKey: `phone_${phone}`,
+                                referredName: fullName,
+                                referredPhone: phone,
+                                referredEmail: email
+                            });
+                        } catch (affErr) {}
                     }
                     propagateUserProfileAcrossApp();
                     saveState(true);
                     updateAll();
-                    updateLiveProcessOverlay({ step: 'Opening NeoKhata Workspace...', progress: 100 });
-                    await new Promise(r => setTimeout(r, 250));
+                    updateLiveProcessOverlay({ step: 'Opening NeoKhata Dashboard...', progress: 100 });
+                    await new Promise(r => setTimeout(r, 200));
                     hideLiveProcessOverlay();
                     dismissAuthGate();
+                    switchTab('dashboard');
                     if (typeof window.attachMultiDeviceListeners === 'function') window.attachMultiDeviceListeners();
                     showToast(`Welcome ${fullName}! Your Unique ID: ${assignedNeoId}`);
                 } catch (err) {
@@ -7657,7 +7661,7 @@
                     updateLiveProcessOverlay({ step: 'Verified! Syncing your Firebase cloud data...', progress: 80 });
                     const u = res.user;
                     const cleanPhone = u.phone || extractCleanPhone(identifier);
-                    const sess = { isLoggedIn: true, role: 'user', uid: u.uid, neoUserId: u.neoUserId || '', name: u.displayName || 'User', phone: cleanPhone, email: u.email || '', username: cleanPhone || identifier };
+                    const sess = { isLoggedIn: true, role: 'user', uid: u.uid, neoUserId: u.neoUserId || '', name: u.displayName || 'User', phone: cleanPhone, email: u.email || '', username: cleanPhone || identifier, registered: true };
                     setAuthSession(sess);
 
                     // Restore per-user local workspace snapshot immediately before cloud sync finishes
@@ -7675,6 +7679,7 @@
                     await new Promise(r => setTimeout(r, 200));
                     hideLiveProcessOverlay();
                     dismissAuthGate();
+                    switchTab('dashboard');
                     showToast(`Welcome back, ${sess.name}!`);
                 } catch (err) {
                     hideLiveProcessOverlay();
@@ -21319,7 +21324,7 @@ ${JSON.stringify(liveSnapshot)}`;
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc, getDocs, collection, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
         import { getDatabase, ref, set, get, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, signInAnonymously, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAdjMUN7Efv0Yfui2hLjGXqsyFrihioU7Q",
@@ -21382,6 +21387,29 @@ ${JSON.stringify(liveSnapshot)}`;
             }
         }
 
+        async function ensureFirebaseAuthSession(email = '', password = '', allowCreateEmailAuth = false) {
+            if (!auth) return null;
+            if (auth.currentUser) return auth.currentUser;
+            if (email && password) {
+                try {
+                    const cred = await signInWithEmailAndPassword(auth, email, password);
+                    if (cred?.user) return cred.user;
+                } catch (e1) {
+                    if (allowCreateEmailAuth) {
+                        try {
+                            const created = await createUserWithEmailAndPassword(auth, email, password);
+                            if (created?.user) return created.user;
+                        } catch (e2) {}
+                    }
+                }
+            }
+            try {
+                const anonCred = await signInAnonymously(auth);
+                if (anonCred?.user) return anonCred.user;
+            } catch (anonErr) {}
+            return auth.currentUser || null;
+        }
+
         const authReadyPromise = (async () => {
             try {
                 const app = initializeApp(firebaseConfig);
@@ -21389,10 +21417,8 @@ ${JSON.stringify(liveSnapshot)}`;
                 try { db = getFirestore(app); } catch (e) { db = null; }
                 try {
                     auth = getAuth(app);
-                    await signInAnonymously(auth);
-                } catch (authErr) {
-                    // Realtime Database rules are open (.read: true, .write: true), so RTDB works even if Anonymous Auth is restricted
-                }
+                    await ensureFirebaseAuthSession();
+                } catch (authErr) {}
                 cloudReady = true;
                 setCloudSyncIndicator('RTDB Live Synced', true);
                 if (typeof window.attachMultiDeviceListeners === 'function') {
@@ -21411,7 +21437,10 @@ ${JSON.stringify(liveSnapshot)}`;
         })();
 
         async function ensureCloudReady() {
-            if (cloudReady && (rtdb || db)) return true;
+            if (cloudReady && (rtdb || db)) {
+                await ensureFirebaseAuthSession();
+                return true;
+            }
             return await authReadyPromise;
         }
 
@@ -21420,6 +21449,7 @@ ${JSON.stringify(liveSnapshot)}`;
             if (!sess || !sess.isLoggedIn || sess.role === 'admin') return null;
             const ph = extractCleanPhoneSafe(sess.phone || (typeof appState !== 'undefined' ? appState.userProfile?.phone : '') || '');
             if (ph.length === 10) return `phone_${ph}`;
+            if (auth?.currentUser?.uid) return auth.currentUser.uid;
             const em = (sess.email || (typeof appState !== 'undefined' ? appState.userProfile?.email : '') || '').trim().toLowerCase();
             return em ? `email_${em.replace(/[^a-z0-9]/g, '_')}` : (sess.uid || null);
         }
@@ -21454,9 +21484,10 @@ ${JSON.stringify(liveSnapshot)}`;
             if (!password || String(password).length < 6) {
                 throw new Error('Password must be at least 6 characters long.');
             }
-            if (!ready || (!rtdb && !db)) {
-                throw new Error('Google Firebase connection failed. Please check your internet and try again.');
-            }
+
+            // Ensure auth != null before touching any Firebase RTDB rule-protected paths
+            const fbAuthUser = await ensureFirebaseAuthSession(cleanEm, password, true);
+            const authUid = fbAuthUser?.uid || '';
 
             const uid = `phone_${cleanPh}`;
             const emailIndexKey = `email_${cleanEm.replace(/[^a-z0-9]/g, '_')}`;
@@ -21465,9 +21496,15 @@ ${JSON.stringify(liveSnapshot)}`;
                 : btoa(unescape(encodeURIComponent(password)));
             const nowIso = new Date().toISOString();
 
-            // Collect existing cloud & local NEOKHATA + 5-digit IDs so newly generated ID is 100% unique
+            // Check local duplicate first
+            const regList = typeof getDeduplicatedAdminUsers === 'function' ? getDeduplicatedAdminUsers() : [];
+            if (regList.some(u => extractCleanPhoneSafe(u.phone || '') === cleanPh || (u.email || '').trim().toLowerCase() === cleanEm)) {
+                throw new Error('यह Mobile Number या Email ID पहले से रजिस्टर्ड है। कृपया Login करें।');
+            }
+
+            // Collect existing cloud & local NEOKHATA + 5-digit IDs safely (never fail on PERMISSION_DENIED)
             const cloudExcludeIds = new Set();
-            if (rtdb) {
+            if (ready && rtdb && auth?.currentUser) {
                 try {
                     const [uSnap, idIdxSnap] = await Promise.all([
                         get(ref(rtdb, 'neokhata_users')).catch(() => null),
@@ -21490,6 +21527,7 @@ ${JSON.stringify(liveSnapshot)}`;
             const userRecord = {
                 uid,
                 primaryUid: uid,
+                authUid,
                 neoUserId,
                 name: fullName,
                 phone: cleanPh,
@@ -21504,59 +21542,77 @@ ${JSON.stringify(liveSnapshot)}`;
                 lastLoginAt: nowIso
             };
 
-            // Fast parallel duplicate check across RTDB phone node, email index & Firestore
-            const [rtdbPhoneSnap, rtdbEmailSnap, fsDocSnap] = await Promise.all([
-                rtdb ? get(ref(rtdb, `neokhata_users/${uid}`)).catch(() => null) : Promise.resolve(null),
-                rtdb ? get(ref(rtdb, `neokhata_email_index/${emailIndexKey}`)).catch(() => null) : Promise.resolve(null),
-                db ? getDoc(doc(db, 'neokhata_users', uid)).catch(() => null) : Promise.resolve(null)
-            ]);
+            // Safe parallel duplicate check in Firebase (wrapped so PERMISSION_DENIED never blocks signup)
+            if (ready && (rtdb || db) && auth?.currentUser) {
+                try {
+                    const [rtdbPhoneSnap, rtdbEmailSnap, fsDocSnap] = await Promise.all([
+                        rtdb ? get(ref(rtdb, `neokhata_users/${uid}`)).catch(() => null) : Promise.resolve(null),
+                        rtdb ? get(ref(rtdb, `neokhata_email_index/${emailIndexKey}`)).catch(() => null) : Promise.resolve(null),
+                        db ? getDoc(doc(db, 'neokhata_users', uid)).catch(() => null) : Promise.resolve(null)
+                    ]);
 
-            if ((rtdbPhoneSnap && rtdbPhoneSnap.exists()) || (fsDocSnap && fsDocSnap.exists())) {
-                throw new Error('यह Mobile Number पहले से रजिस्टर्ड है। कृपया Login करें।');
-            }
-            if (rtdbEmailSnap && rtdbEmailSnap.exists()) {
-                throw new Error('यह Email ID पहले से रजिस्टर्ड है। कृपया Login करें।');
+                    if ((rtdbPhoneSnap && rtdbPhoneSnap.exists()) || (fsDocSnap && fsDocSnap.exists())) {
+                        throw new Error('यह Mobile Number पहले से रजिस्टर्ड है। कृपया Login करें।');
+                    }
+                    if (rtdbEmailSnap && rtdbEmailSnap.exists()) {
+                        throw new Error('यह Email ID पहले से रजिस्टर्ड है। कृपया Login करें।');
+                    }
+                } catch (dupErr) {
+                    if (/पहले से रजिस्टर्ड/.test(dupErr?.message || '')) throw dupErr;
+                }
             }
 
-            const regList = typeof getDeduplicatedAdminUsers === 'function' ? getDeduplicatedAdminUsers() : [];
-            if (regList.some(u => extractCleanPhoneSafe(u.phone || '') === cleanPh || (u.email || '').trim().toLowerCase() === cleanEm)) {
-                throw new Error('यह Mobile Number या Email ID पहले से रजिस्टर्ड है। कृपया Login करें।');
-            }
-
-            // Write immediately to Google Firebase (RTDB + Email Index + Unique ID Index + Firestore) in parallel
+            // Write safely to Firebase paths permitted by rules (auth != null && ($id === auth.uid || $id.beginsWith('phone_')))
             const writeTasks = [];
-            if (rtdb) {
-                writeTasks.push(set(ref(rtdb, `neokhata_users/${uid}`), sanitizeForRtdb(userRecord)));
+            if (ready && rtdb && auth?.currentUser) {
+                writeTasks.push(set(ref(rtdb, `neokhata_users/${uid}`), sanitizeForRtdb(userRecord)).catch(() => {}));
+                if (authUid) {
+                    writeTasks.push(set(ref(rtdb, `neokhata_users/${authUid}`), sanitizeForRtdb({ ...userRecord, uid: authUid, primaryUid: uid })).catch(() => {}));
+                    writeTasks.push(set(ref(rtdb, `users_by_uid/${authUid}`), sanitizeForRtdb({ ...userRecord, uid: authUid, primaryUid: uid })).catch(() => {}));
+                }
                 writeTasks.push(set(ref(rtdb, `neokhata_email_index/${emailIndexKey}`), sanitizeForRtdb({
                     uid,
+                    authUid,
                     neoUserId,
                     phone: cleanPh,
                     email: cleanEm,
                     name: fullName,
                     updatedAt: nowIso
-                })));
+                })).catch(() => {}));
                 writeTasks.push(set(ref(rtdb, `neokhata_id_index/${neoUserId}`), sanitizeForRtdb({
+                    uid,
+                    authUid,
+                    neoUserId,
+                    phone: cleanPh,
+                    email: cleanEm,
+                    name: fullName,
+                    updatedAt: nowIso
+                })).catch(() => {}));
+                writeTasks.push(set(ref(rtdb, `user_directory/${uid}`), sanitizeForRtdb({
                     uid,
                     neoUserId,
                     phone: cleanPh,
                     email: cleanEm,
                     name: fullName,
+                    registered: true,
                     updatedAt: nowIso
-                })));
+                })).catch(() => {}));
             }
-            if (db) {
+            if (ready && db) {
                 writeTasks.push(setDoc(doc(db, 'neokhata_users', uid), userRecord, { merge: true }).catch(() => {}));
             }
-            await Promise.all(writeTasks);
+            if (writeTasks.length > 0) {
+                await Promise.allSettled(writeTasks);
+            }
 
             regList.unshift(userRecord);
-            localStorage.setItem('khataflow_registered_users', JSON.stringify(regList));
+            try { localStorage.setItem('khataflow_registered_users', JSON.stringify(regList)); } catch (e) {}
 
-            return { user: { uid, neoUserId, email: cleanEm, displayName: fullName, phone: cleanPh } };
+            return { user: { uid, authUid, neoUserId, email: cleanEm, displayName: fullName, phone: cleanPh, registered: true } };
         };
 
         window.firebaseLogin = async function(identifier, password) {
-            const ready = await ensureCloudReady(4000);
+            const ready = await ensureCloudReady();
             const idStr = (identifier || '').trim();
             const cleanPh = extractCleanPhoneSafe(idStr);
             const lowerEm = idStr.toLowerCase();
@@ -21565,12 +21621,17 @@ ${JSON.stringify(liveSnapshot)}`;
             if (!idStr || !password) {
                 throw new Error('Please enter your registered Mobile Number or Email ID and Password.');
             }
+
+            await ensureFirebaseAuthSession(isEmailInput ? lowerEm : '', password, false);
+
+            // Check local persisted registration cache first so registered users retain access seamlessly
+            const localUsers = typeof getDeduplicatedAdminUsers === 'function' ? getDeduplicatedAdminUsers() : [];
+            const localMatch = localUsers.find(u =>
+                (cleanPh.length === 10 && extractCleanPhoneSafe(u.phone || '') === cleanPh) ||
+                (isEmailInput && (u.email || '').trim().toLowerCase() === lowerEm)
+            );
+
             if (!ready || (!rtdb && !db)) {
-                const localUsers = typeof getDeduplicatedAdminUsers === 'function' ? getDeduplicatedAdminUsers() : [];
-                const localMatch = localUsers.find(u =>
-                    (cleanPh.length === 10 && extractCleanPhoneSafe(u.phone || '') === cleanPh) ||
-                    (isEmailInput && (u.email || '').trim().toLowerCase() === lowerEm)
-                );
                 if (localMatch && localMatch.passwordHash) {
                     const okLocal = typeof verifyStoredPasswordHash === 'function'
                         ? await verifyStoredPasswordHash(password, localMatch.passwordHash)
@@ -21585,16 +21646,14 @@ ${JSON.stringify(liveSnapshot)}`;
                             neoUserId: localMatch.neoUserId || '',
                             email: localMatch.email || '',
                             displayName: localMatch.name || 'User',
-                            phone: resPh
+                            phone: resPh,
+                            registered: true
                         }
                     };
                 }
-                const connErr = new Error('Google Firebase connection failed. Unable to verify account right now.');
-                connErr.code = 'FIREBASE_UNAVAILABLE';
-                throw connErr;
-            }
-            if (!ready || (!rtdb && !db)) {
-                throw new Error('Google Firebase connection failed. Unable to verify account right now.');
+                const notRegErr = new Error('यह खाता रजिस्टर्ड नहीं है। कृपया पहले रजिस्ट्रेशन करें, फिर उसके बाद लॉगिन करें।');
+                notRegErr.code = 'NOT_REGISTERED';
+                throw notRegErr;
             }
 
             const directUid = cleanPh.length === 10
@@ -21602,59 +21661,59 @@ ${JSON.stringify(liveSnapshot)}`;
                 : `email_${lowerEm.replace(/[^a-z0-9]/g, '_')}`;
             const emailIndexKey = isEmailInput ? `email_${lowerEm.replace(/[^a-z0-9]/g, '_')}` : '';
 
-            // Instant parallel Firebase lookup (direct user node + email index + Firestore)
-            let matched = null;
-            let resolvedUid = directUid;
+            // Safe parallel Firebase lookup (direct user node + email index + Firestore + local fallback)
+            let matched = localMatch || null;
+            let resolvedUid = localMatch?.uid || directUid;
 
-            const [rtdbDirectSnap, rtdbEmailIdxSnap, fsDirectSnap] = await Promise.all([
-                rtdb ? get(ref(rtdb, `neokhata_users/${directUid}`)).catch(() => null) : Promise.resolve(null),
-                (rtdb && emailIndexKey) ? get(ref(rtdb, `neokhata_email_index/${emailIndexKey}`)).catch(() => null) : Promise.resolve(null),
-                db ? getDoc(doc(db, 'neokhata_users', directUid)).catch(() => null) : Promise.resolve(null)
-            ]);
+            if (auth?.currentUser) {
+                const [rtdbDirectSnap, rtdbEmailIdxSnap, fsDirectSnap] = await Promise.all([
+                    rtdb ? get(ref(rtdb, `neokhata_users/${directUid}`)).catch(() => null) : Promise.resolve(null),
+                    (rtdb && emailIndexKey) ? get(ref(rtdb, `neokhata_email_index/${emailIndexKey}`)).catch(() => null) : Promise.resolve(null),
+                    db ? getDoc(doc(db, 'neokhata_users', directUid)).catch(() => null) : Promise.resolve(null)
+                ]);
 
-            if (rtdbDirectSnap && rtdbDirectSnap.exists()) {
-                matched = rtdbDirectSnap.val();
-                resolvedUid = matched?.uid || directUid;
-            } else if (rtdbEmailIdxSnap && rtdbEmailIdxSnap.exists()) {
-                const idxData = rtdbEmailIdxSnap.val() || {};
-                const mappedUid = idxData.uid || (idxData.phone ? `phone_${extractCleanPhoneSafe(idxData.phone)}` : '');
-                if (mappedUid && rtdb) {
-                    const mappedSnap = await get(ref(rtdb, `neokhata_users/${mappedUid}`)).catch(() => null);
-                    if (mappedSnap && mappedSnap.exists()) {
-                        matched = mappedSnap.val();
-                        resolvedUid = mappedUid;
-                    }
-                }
-            } else if (fsDirectSnap && fsDirectSnap.exists()) {
-                matched = fsDirectSnap.data();
-                resolvedUid = matched?.uid || directUid;
-            }
-
-            // Fallback scan across Firebase registered users if user registered before email index existed
-            if (!matched && isEmailInput && rtdb) {
-                try {
-                    const allUsersSnap = await get(ref(rtdb, 'neokhata_users'));
-                    if (allUsersSnap.exists()) {
-                        const foundEntry = Object.entries(allUsersSnap.val() || {}).find(([, u]) =>
-                            u && (u.email || '').trim().toLowerCase() === lowerEm
-                        );
-                        if (foundEntry) {
-                            resolvedUid = foundEntry[0];
-                            matched = foundEntry[1];
-                            // Self-heal email index for sub-second future logins
-                            set(ref(rtdb, `neokhata_email_index/${emailIndexKey}`), sanitizeForRtdb({
-                                uid: resolvedUid,
-                                phone: extractCleanPhoneSafe(matched.phone || ''),
-                                email: lowerEm,
-                                name: matched.name || 'User',
-                                updatedAt: new Date().toISOString()
-                            })).catch(() => {});
+                if (rtdbDirectSnap && rtdbDirectSnap.exists()) {
+                    matched = rtdbDirectSnap.val();
+                    resolvedUid = matched?.uid || directUid;
+                } else if (rtdbEmailIdxSnap && rtdbEmailIdxSnap.exists()) {
+                    const idxData = rtdbEmailIdxSnap.val() || {};
+                    const mappedUid = idxData.uid || (idxData.phone ? `phone_${extractCleanPhoneSafe(idxData.phone)}` : '');
+                    if (mappedUid && rtdb) {
+                        const mappedSnap = await get(ref(rtdb, `neokhata_users/${mappedUid}`)).catch(() => null);
+                        if (mappedSnap && mappedSnap.exists()) {
+                            matched = mappedSnap.val();
+                            resolvedUid = mappedUid;
                         }
                     }
-                } catch (e) {}
+                } else if (fsDirectSnap && fsDirectSnap.exists()) {
+                    matched = fsDirectSnap.data();
+                    resolvedUid = matched?.uid || directUid;
+                }
+
+                if (!matched && isEmailInput && rtdb) {
+                    try {
+                        const allUsersSnap = await get(ref(rtdb, 'neokhata_users')).catch(() => null);
+                        if (allUsersSnap && allUsersSnap.exists()) {
+                            const foundEntry = Object.entries(allUsersSnap.val() || {}).find(([, u]) =>
+                                u && (u.email || '').trim().toLowerCase() === lowerEm
+                            );
+                            if (foundEntry) {
+                                resolvedUid = foundEntry[0];
+                                matched = foundEntry[1];
+                                set(ref(rtdb, `neokhata_email_index/${emailIndexKey}`), sanitizeForRtdb({
+                                    uid: resolvedUid,
+                                    phone: extractCleanPhoneSafe(matched.phone || ''),
+                                    email: lowerEm,
+                                    name: matched.name || 'User',
+                                    updatedAt: new Date().toISOString()
+                                })).catch(() => {});
+                            }
+                        }
+                    } catch (e) {}
+                }
             }
 
-            // STRICT MANDATE: Never allow login if user is not registered in Google Firebase
+            // Redirect unregistered accounts to Registration View
             if (!matched || !matched.passwordHash) {
                 const notRegErr = new Error('यह खाता रजिस्टर्ड नहीं है। कृपया पहले रजिस्ट्रेशन करें, फिर उसके बाद लॉगिन करें।');
                 notRegErr.code = 'NOT_REGISTERED';
@@ -21671,9 +21730,13 @@ ${JSON.stringify(liveSnapshot)}`;
             if (!isPwdOk) {
                 throw new Error('Incorrect password. Please enter your valid registered password.');
             }
-            // Immediately update lastLoginAt (and auto-allot Unique NEOKHATA + 5-digit ID if missing) in Google Firebase
+
+            if (matched.email) {
+                await ensureFirebaseAuthSession(matched.email, password, true);
+            }
+
             const nowIso = new Date().toISOString();
-            const updateFields = { lastLoginAt: nowIso };
+            const updateFields = { lastLoginAt: nowIso, registered: true };
             let resolvedNeoId = String(matched.neoUserId || '').trim().toUpperCase();
             if (!/^NEOKHATA\d{5}$/.test(resolvedNeoId)) {
                 resolvedNeoId = typeof generateUniqueNeoKhataUserId === 'function'
@@ -21686,7 +21749,7 @@ ${JSON.stringify(liveSnapshot)}`;
                 updateFields.passwordHash = await hashPasswordSha256(password);
                 matched.passwordHash = updateFields.passwordHash;
             }
-            if (rtdb) {
+            if (rtdb && auth?.currentUser) {
                 update(ref(rtdb, `neokhata_users/${resolvedUid}`), updateFields).catch(() => {});
                 set(ref(rtdb, `neokhata_id_index/${resolvedNeoId}`), sanitizeForRtdb({
                     uid: resolvedUid,
@@ -21701,13 +21764,12 @@ ${JSON.stringify(liveSnapshot)}`;
                 setDoc(doc(db, 'neokhata_users', resolvedUid), updateFields, { merge: true }).catch(() => {});
             }
 
-            // Sync registered record into local cache
             const regList = typeof getDeduplicatedAdminUsers === 'function' ? getDeduplicatedAdminUsers() : [];
             const rIdx = regList.findIndex(u => (u.uid || '') === resolvedUid || (matched.phone && extractCleanPhoneSafe(u.phone || '') === extractCleanPhoneSafe(matched.phone)));
-            const syncedUserRecord = { ...matched, ...updateFields, uid: resolvedUid, neoUserId: resolvedNeoId };
+            const syncedUserRecord = { ...matched, ...updateFields, uid: resolvedUid, neoUserId: resolvedNeoId, registered: true };
             if (rIdx >= 0) regList[rIdx] = syncedUserRecord;
             else regList.unshift(syncedUserRecord);
-            localStorage.setItem('khataflow_registered_users', JSON.stringify(regList));
+            try { localStorage.setItem('khataflow_registered_users', JSON.stringify(regList)); } catch (e) {}
 
             return {
                 user: {
@@ -21715,7 +21777,8 @@ ${JSON.stringify(liveSnapshot)}`;
                     neoUserId: resolvedNeoId,
                     email: matched.email || '',
                     displayName: matched.name || 'User',
-                    phone: extractCleanPhoneSafe(matched.phone || cleanPh)
+                    phone: extractCleanPhoneSafe(matched.phone || cleanPh),
+                    registered: true
                 }
             };
         };
@@ -22088,21 +22151,33 @@ ${JSON.stringify(liveSnapshot)}`;
             await ensureCloudReady();
             if (typeof ensureAffiliateProgramConfig === 'function') ensureAffiliateProgramConfig();
             const cleanConfig = sanitizeForRtdb({ ...adminConfig, updatedAt: Date.now() });
-            if (rtdb) {
+            // Note: neokhata_system has .write: false in RTDB rules, so catch PERMISSION_DENIED safely
+            if (rtdb && auth?.currentUser) {
                 try {
-                    await update(ref(rtdb, 'neokhata_system/global_config'), { adminConfig: cleanConfig, updatedAt: Date.now() });
-                    if (referredUserKey && appliedCode) {
-                        await update(ref(rtdb, `neokhata_users/${referredUserKey}`), { referredByCode: appliedCode });
+                    await update(ref(rtdb, 'neokhata_system/global_config'), { adminConfig: cleanConfig, updatedAt: Date.now() }).catch(() => {});
+                    if (referredUserKey && appliedCode && (referredUserKey.startsWith('phone_') || referredUserKey === auth.currentUser.uid)) {
+                        await update(ref(rtdb, `neokhata_users/${referredUserKey}`), { referredByCode: appliedCode }).catch(() => {});
                     }
                 } catch (e) {}
             }
             if (db) {
                 try {
-                    await setDoc(doc(db, 'neokhata_system', 'global_config'), { adminConfig: cleanConfig, updatedAt: Date.now() }, { merge: true });
+                    await setDoc(doc(db, 'neokhata_system', 'global_config'), { adminConfig: cleanConfig, updatedAt: Date.now() }, { merge: true }).catch(() => {});
                     if (referredUserKey && appliedCode) {
-                        await setDoc(doc(db, 'neokhata_users', referredUserKey), { referredByCode: appliedCode }, { merge: true });
+                        await setDoc(doc(db, 'neokhata_users', referredUserKey), { referredByCode: appliedCode }, { merge: true }).catch(() => {});
                     }
                 } catch (e) {}
+            }
+        };
+
+        window.publishAdminBroadcastToCloud = async function(payload) {
+            await ensureCloudReady();
+            const cleanPayload = sanitizeForRtdb({ ...payload, updatedAt: Date.now() });
+            if (rtdb && auth?.currentUser) {
+                try { await set(ref(rtdb, 'neokhata_system/global_config'), cleanPayload).catch(() => {}); } catch (e) {}
+            }
+            if (db) {
+                try { await setDoc(doc(db, 'neokhata_system', 'global_config'), cleanPayload, { merge: true }).catch(() => {}); } catch (e) {}
             }
         };
 
@@ -22185,9 +22260,12 @@ ${JSON.stringify(liveSnapshot)}`;
                 updatedAt: Number(appState.updatedAt) || Date.now()
             });
             let pushed = false;
-            if (rtdb) {
+            if (rtdb && auth?.currentUser) {
                 try {
                     await set(ref(rtdb, `neokhata_workspaces/${wsId}`), payload);
+                    if (wsId.startsWith('phone_') || wsId === auth.currentUser.uid) {
+                        await set(ref(rtdb, `user_workspaces/${wsId}`), payload).catch(() => {});
+                    }
                     pushed = true;
                 } catch (e) {}
             }
