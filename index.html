@@ -5258,6 +5258,89 @@
         </div>
     </div>
 
+    <!-- Per-Student 12-Month Payment Calendar Modal (Library & Coaching) -->
+    <div id="student-12month-calendar-modal" class="fixed inset-0 z-[156] bg-neutral-950/85 backdrop-blur-xl hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card w-full max-w-2xl p-5 sm:p-6 rounded-[2.2rem] shadow-2xl relative bg-white/95 dark:bg-neutral-900/95 border border-indigo-400/40 my-auto max-h-[92vh] overflow-y-auto space-y-4 text-xs">
+            <div class="flex items-start sm:items-center justify-between gap-3 pb-3 border-b border-neutral-200 dark:border-neutral-800">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="stu-cal-mode-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[9.5px] font-black uppercase tracking-wider">Library Student</span>
+                        <span id="stu-cal-joined-badge" class="px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 font-mono text-[9.5px] font-bold">Joined: -</span>
+                    </div>
+                    <h4 id="stu-cal-student-name" class="text-base sm:text-lg font-black text-neutral-900 dark:text-white mt-1 truncate">Student 12-Month Payment Calendar</h4>
+                    <p id="stu-cal-student-sub" class="text-[11px] text-neutral-500 mt-0.5">Tap any month tile below to record Payment Date &amp; mark Paid</p>
+                </div>
+                <button type="button" onclick="NeoKhataUdharModesAddon.closeStudentCalendarModal()" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 text-neutral-500 text-xs flex items-center justify-center flex-shrink-0 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Year Switcher & Active Next-Month Progression Strip -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-white to-emerald-500/10 dark:from-indigo-950/40 dark:via-neutral-900 dark:to-emerald-950/30 border border-indigo-300/60 dark:border-indigo-800/60 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="NeoKhataUdharModesAddon.shiftCalendarYear(-1)" class="w-8 h-8 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 font-black hover:border-indigo-500 transition">
+                        <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                    </button>
+                    <span id="stu-cal-year-label" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-mono font-black text-xs sm:text-sm">2026</span>
+                    <button type="button" onclick="NeoKhataUdharModesAddon.shiftCalendarYear(1)" class="w-8 h-8 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 font-black hover:border-indigo-500 transition">
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="stu-cal-next-due-pill" class="px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 font-black text-[10.5px]">Next Active: -</span>
+                    <span id="stu-cal-yearly-summary" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono font-black text-[10.5px]">0/12 Paid</span>
+                </div>
+            </div>
+
+            <!-- 12-Month Calendar Grid (January to December) -->
+            <div id="stu-cal-months-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+
+            <!-- Selected Month Payment Confirmation & Payment Date Recorder -->
+            <form id="stu-cal-payment-form" onsubmit="NeoKhataUdharModesAddon.submitCalendarMonthPayment(event)" class="p-4 rounded-2xl bg-neutral-100/90 dark:bg-neutral-800/85 border border-neutral-200 dark:border-neutral-700 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="stu-cal-selected-month-title" class="font-black text-neutral-900 dark:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar-check text-emerald-600"></i> Record Payment for Selected Month
+                    </span>
+                    <span id="stu-cal-selected-month-status" class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 font-black text-[9.5px] uppercase">Unpaid</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                    <div class="sm:col-span-4">
+                        <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-1">Payment Date (जमा तारीख़) *</label>
+                        <input type="date" id="stu-cal-pay-date" required class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-bold">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-1">Amount Paid (₹) *</label>
+                        <input type="number" step="any" min="0" id="stu-cal-pay-amount" required class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-black text-emerald-600">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-[9.5px] font-black uppercase text-neutral-500 mb-1">Mode / Note</label>
+                        <input type="text" id="stu-cal-pay-note" placeholder="UPI / Cash" class="w-full p-2 rounded-xl bg-white dark:bg-neutral-900 border font-semibold">
+                    </div>
+                    <div class="sm:col-span-2 flex gap-1.5">
+                        <button type="submit" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs">
+                            Mark Paid
+                        </button>
+                    </div>
+                </div>
+                <div id="stu-cal-unmark-row" class="hidden pt-1 flex items-center justify-between text-[10.5px] text-neutral-500">
+                    <span id="stu-cal-paid-audit-text">Paid on -</span>
+                    <button type="button" onclick="NeoKhataUdharModesAddon.unmarkCalendarMonthUnpaid()" class="text-rose-600 hover:underline font-black">
+                        Reset to Unpaid
+                    </button>
+                </div>
+            </form>
+
+            <!-- Chronological Month-by-Month Ledger Log -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-neutral-500">Month-by-Month Payment Ledger History</span>
+                    <span id="stu-cal-ledger-count" class="text-[10px] font-bold text-neutral-400">0 Paid Months</span>
+                </div>
+                <div id="stu-cal-ledger-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Admin User Inspector Modal -->
     <div id="admin-user-inspector-modal" class="fixed inset-0 z-50 bg-neutral-950/80 backdrop-blur-xl hidden items-center justify-center p-4 overflow-y-auto">
         <div class="glass-card w-full max-w-2xl p-6 rounded-[2rem] shadow-2xl relative bg-white/95 dark:bg-neutral-900/95 my-auto max-h-[90vh] overflow-y-auto">
@@ -21514,6 +21597,12 @@ ${JSON.stringify(liveSnapshot)}`;
             let activeMode = 'all'; // 'all' | 'kirana' | 'library' | 'coaching'
             let editingLibraryId = '';
             let editingCoachingId = '';
+            let calModalMode = 'library'; // 'library' | 'coaching'
+            let calModalStudentId = '';
+            let calSelectedYear = new Date().getFullYear();
+            let calSelectedMonthIdx = new Date().getMonth();
+            const MONTH_NAMES_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
             function ensureData() {
                 if (!appState || typeof appState !== 'object') return { librarySettings: {}, libraryStudents: [], coachingSettings: {}, coachingStudents: [] };
@@ -21525,7 +21614,290 @@ ${JSON.stringify(liveSnapshot)}`;
                     appState.coachingSettings = { fixedFee: 1200, defaultBatch: 'Morning Batch', cycleDays: 30 };
                 }
                 if (!Array.isArray(appState.coachingStudents)) appState.coachingStudents = [];
+                appState.libraryStudents.forEach(s => {
+                    if (!s.monthlyPayments || typeof s.monthlyPayments !== 'object') s.monthlyPayments = {};
+                });
+                appState.coachingStudents.forEach(s => {
+                    if (!s.monthlyPayments || typeof s.monthlyPayments !== 'object') s.monthlyPayments = {};
+                });
                 return appState;
+            }
+
+            function getMonthKey(year, monthIdx) {
+                return `${year}-${String(monthIdx + 1).padStart(2, '0')}`;
+            }
+
+            function getStudentByModeAndId(mode, id) {
+                const st = ensureData();
+                const list = mode === 'coaching' ? st.coachingStudents : st.libraryStudents;
+                return list.find(x => x.id === id) || null;
+            }
+
+            function computeNextActiveMonthForStudent(student, fallbackYear = new Date().getFullYear()) {
+                const mp = (student && student.monthlyPayments && typeof student.monthlyPayments === 'object') ? student.monthlyPayments : {};
+                const joinStr = (student?.joiningDate || '').trim();
+                let startYear = fallbackYear;
+                let startMonth = 0;
+                if (/^\d{4}-\d{2}-\d{2}$/.test(joinStr)) {
+                    startYear = parseInt(joinStr.slice(0, 4), 10) || fallbackYear;
+                    startMonth = Math.max(0, Math.min(11, (parseInt(joinStr.slice(5, 7), 10) || 1) - 1));
+                }
+                let y = startYear;
+                let m = startMonth;
+                for (let step = 0; step < 60; step++) {
+                    const key = getMonthKey(y, m);
+                    if (!mp[key] || mp[key].status !== 'paid') {
+                        return { year: y, monthIdx: m, key, label: `${MONTH_NAMES_SHORT[m]} ${y}` };
+                    }
+                    m++;
+                    if (m > 11) {
+                        m = 0;
+                        y++;
+                    }
+                }
+                return { year: fallbackYear, monthIdx: 0, key: getMonthKey(fallbackYear, 0), label: `Jan ${fallbackYear}` };
+            }
+
+            function openStudentCalendarModal(mode, studentId, preserveSelection = false) {
+                const student = getStudentByModeAndId(mode, studentId);
+                if (!student) return;
+                calModalMode = mode === 'coaching' ? 'coaching' : 'library';
+                calModalStudentId = studentId;
+                const nextActive = computeNextActiveMonthForStudent(student);
+                if (!preserveSelection) {
+                    calSelectedYear = nextActive.year;
+                    calSelectedMonthIdx = nextActive.monthIdx;
+                }
+                renderStudentCalendarModal();
+                const modal = document.getElementById('student-12month-calendar-modal');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            }
+
+            function closeStudentCalendarModal() {
+                const modal = document.getElementById('student-12month-calendar-modal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            }
+
+            function shiftCalendarYear(delta) {
+                calSelectedYear = Math.max(2020, Math.min(2099, (Number(calSelectedYear) || new Date().getFullYear()) + (Number(delta) || 0)));
+                renderStudentCalendarModal();
+            }
+
+            function selectCalendarMonthTile(monthIdx) {
+                calSelectedMonthIdx = Math.max(0, Math.min(11, Number(monthIdx) || 0));
+                renderStudentCalendarModal();
+            }
+
+            function renderStudentCalendarModal() {
+                const student = getStudentByModeAndId(calModalMode, calModalStudentId);
+                if (!student) return;
+                const mp = student.monthlyPayments || {};
+                const nextActive = computeNextActiveMonthForStudent(student, calSelectedYear);
+
+                const modeBadge = document.getElementById('stu-cal-mode-badge');
+                if (modeBadge) {
+                    modeBadge.textContent = calModalMode === 'coaching' ? 'Coaching Student' : 'Library Student';
+                    modeBadge.className = calModalMode === 'coaching'
+                        ? 'px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[9.5px] font-black uppercase tracking-wider'
+                        : 'px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[9.5px] font-black uppercase tracking-wider';
+                }
+                if (document.getElementById('stu-cal-joined-badge')) {
+                    document.getElementById('stu-cal-joined-badge').textContent = `Joined: ${student.joiningDate || 'Not Set'}`;
+                }
+                if (document.getElementById('stu-cal-student-name')) {
+                    document.getElementById('stu-cal-student-name').textContent = `${student.name} — 12-Month Payment Calendar`;
+                }
+                if (document.getElementById('stu-cal-student-sub')) {
+                    const metaInfo = calModalMode === 'coaching'
+                        ? `${student.batch || 'Batch'} • Monthly Fee: ₹${Number(student.feeAmount || 0).toLocaleString('en-IN')}`
+                        : `${student.seatType || 'Reserved'}${student.seatNo ? ` (Seat ${student.seatNo})` : ''} • Monthly Seat Fee: ₹${Number(student.feeAmount || 0).toLocaleString('en-IN')}`;
+                    document.getElementById('stu-cal-student-sub').textContent = metaInfo;
+                }
+                if (document.getElementById('stu-cal-year-label')) {
+                    document.getElementById('stu-cal-year-label').textContent = String(calSelectedYear);
+                }
+                if (document.getElementById('stu-cal-next-due-pill')) {
+                    document.getElementById('stu-cal-next-due-pill').textContent = `Next Active Month: ${nextActive.label}`;
+                }
+
+                let paidInYearCount = 0;
+                const gridEl = document.getElementById('stu-cal-months-grid');
+                if (gridEl) {
+                    gridEl.innerHTML = MONTH_NAMES_FULL.map((mName, mIdx) => {
+                        const mKey = getMonthKey(calSelectedYear, mIdx);
+                        const rec = mp[mKey];
+                        const isPaid = rec && rec.status === 'paid';
+                        if (isPaid) paidInYearCount++;
+                        const isSelected = mIdx === calSelectedMonthIdx;
+                        const isNextUpcoming = mKey === nextActive.key;
+
+                        const cardCls = isPaid
+                            ? 'bg-emerald-50/90 dark:bg-emerald-950/35 border-emerald-400/80 dark:border-emerald-700/70'
+                            : (isNextUpcoming
+                                ? 'bg-amber-50/90 dark:bg-amber-950/30 border-amber-400/80 dark:border-amber-700/70'
+                                : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800');
+                        const ringCls = isSelected ? 'ring-2 ring-primary-600 shadow-md' : 'hover:border-primary-400';
+
+                        return `
+                            <button type="button" onclick="NeoKhataUdharModesAddon.selectCalendarMonthTile(${mIdx})" class="p-3 rounded-2xl border text-left transition flex flex-col justify-between gap-1.5 ${cardCls} ${ringCls}">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-black text-xs text-neutral-900 dark:text-white">${mName}</span>
+                                    <span class="px-1.5 py-0.5 rounded-full text-[8.5px] font-black uppercase ${isPaid ? 'bg-emerald-600 text-white' : (isNextUpcoming ? 'bg-amber-500 text-white' : 'bg-rose-500/15 text-rose-600')}">
+                                        ${isPaid ? 'Paid ✓' : (isNextUpcoming ? 'Next Due' : 'Unpaid')}
+                                    </span>
+                                </div>
+                                <div class="text-[10px] font-mono ${isPaid ? 'text-emerald-700 dark:text-emerald-300 font-bold' : 'text-neutral-400'}">
+                                    ${isPaid ? `₹${Number(rec.amount || student.feeAmount || 0).toLocaleString('en-IN')} • ${rec.paymentDate}` : `Due: ₹${Number(student.feeAmount || 0).toLocaleString('en-IN')}`}
+                                </div>
+                            </button>
+                        `;
+                    }).join('');
+                }
+
+                if (document.getElementById('stu-cal-yearly-summary')) {
+                    document.getElementById('stu-cal-yearly-summary').textContent = `${paidInYearCount}/12 Paid (${calSelectedYear})`;
+                }
+
+                const activeKey = getMonthKey(calSelectedYear, calSelectedMonthIdx);
+                const activeRec = mp[activeKey];
+                const isSelectedPaid = activeRec && activeRec.status === 'paid';
+                const selMonthName = `${MONTH_NAMES_FULL[calSelectedMonthIdx]} ${calSelectedYear}`;
+
+                if (document.getElementById('stu-cal-selected-month-title')) {
+                    document.getElementById('stu-cal-selected-month-title').innerHTML = `<i class="fa-solid fa-calendar-check text-emerald-600"></i> ${selMonthName} Payment Details`;
+                }
+                const stBadge = document.getElementById('stu-cal-selected-month-status');
+                if (stBadge) {
+                    stBadge.textContent = isSelectedPaid ? 'Paid ✓' : 'Unpaid (Default)';
+                    stBadge.className = isSelectedPaid
+                        ? 'px-2 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[9.5px] uppercase'
+                        : 'px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 font-black text-[9.5px] uppercase';
+                }
+
+                const payDateInp = document.getElementById('stu-cal-pay-date');
+                const payAmtInp = document.getElementById('stu-cal-pay-amount');
+                const payNoteInp = document.getElementById('stu-cal-pay-note');
+                if (payDateInp) payDateInp.value = isSelectedPaid && activeRec.paymentDate ? activeRec.paymentDate : new Date().toISOString().split('T')[0];
+                if (payAmtInp) payAmtInp.value = isSelectedPaid && activeRec.amount !== undefined ? activeRec.amount : (Number(student.feeAmount) || 0);
+                if (payNoteInp) payNoteInp.value = isSelectedPaid && activeRec.note ? activeRec.note : '';
+
+                const unmarkRow = document.getElementById('stu-cal-unmark-row');
+                const auditTxt = document.getElementById('stu-cal-paid-audit-text');
+                if (unmarkRow && auditTxt) {
+                    unmarkRow.classList.toggle('hidden', !isSelectedPaid);
+                    if (isSelectedPaid) {
+                        auditTxt.textContent = `Paid ₹${Number(activeRec.amount || 0).toLocaleString('en-IN')} on ${activeRec.paymentDate}${activeRec.note ? ` (${activeRec.note})` : ''}`;
+                    }
+                }
+
+                // Render chronological Month-by-Month Ledger History across all paid months
+                const allPaidKeys = Object.keys(mp).filter(k => mp[k] && mp[k].status === 'paid').sort().reverse();
+                if (document.getElementById('stu-cal-ledger-count')) {
+                    document.getElementById('stu-cal-ledger-count').textContent = `${allPaidKeys.length} Paid Month${allPaidKeys.length === 1 ? '' : 's'}`;
+                }
+                const ledgerBox = document.getElementById('stu-cal-ledger-list');
+                if (ledgerBox) {
+                    ledgerBox.innerHTML = allPaidKeys.length ? allPaidKeys.map(k => {
+                        const r = mp[k];
+                        const [yStr, mStr] = k.split('-');
+                        const mLabel = `${MONTH_NAMES_FULL[(parseInt(mStr, 10) || 1) - 1]} ${yStr}`;
+                        return `
+                            <div class="p-2.5 rounded-xl bg-neutral-100/90 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 flex items-center justify-between gap-2 text-[11px]">
+                                <div>
+                                    <span class="font-black text-neutral-900 dark:text-white">${mLabel}</span>
+                                    <span class="text-neutral-500 ml-1.5">• Paid Date: <strong class="font-mono text-emerald-600">${r.paymentDate || '-'}</strong>${r.note ? ` (${r.note})` : ''}</span>
+                                </div>
+                                <span class="font-black text-emerald-600 font-mono">₹${Number(r.amount || 0).toLocaleString('en-IN')}</span>
+                            </div>
+                        `;
+                    }).join('') : '<div class="text-center py-4 text-neutral-400">All months are currently Unpaid. Select a month above and tap "Mark Paid".</div>';
+                }
+            }
+
+            function submitCalendarMonthPayment(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                const st = ensureData();
+                const student = getStudentByModeAndId(calModalMode, calModalStudentId);
+                if (!student) return;
+
+                const paymentDate = (document.getElementById('stu-cal-pay-date')?.value || '').trim() || new Date().toISOString().split('T')[0];
+                const amount = Math.max(0, parseFloat(document.getElementById('stu-cal-pay-amount')?.value) || 0);
+                const note = (document.getElementById('stu-cal-pay-note')?.value || '').trim();
+                const mKey = getMonthKey(calSelectedYear, calSelectedMonthIdx);
+                const monthLabel = `${MONTH_NAMES_FULL[calSelectedMonthIdx]} ${calSelectedYear}`;
+
+                if (!student.monthlyPayments || typeof student.monthlyPayments !== 'object') student.monthlyPayments = {};
+                student.monthlyPayments[mKey] = {
+                    status: 'paid',
+                    monthKey: mKey,
+                    monthLabel,
+                    paymentDate,
+                    amount,
+                    note,
+                    updatedAt: new Date().toISOString()
+                };
+
+                // Automatically advance to the next unpaid month in sequence
+                const nextActive = computeNextActiveMonthForStudent(student, calSelectedYear);
+                const cycleDays = calModalMode === 'coaching' ? (st.coachingSettings.cycleDays || 30) : (st.librarySettings.cycleDays || 30);
+                const joinDay = (student.joiningDate && student.joiningDate.length === 10) ? student.joiningDate.slice(8, 10) : '01';
+                const maxDayInNextMonth = new Date(nextActive.year, nextActive.monthIdx + 1, 0).getDate();
+                const clampedDay = String(Math.min(maxDayInNextMonth, Math.max(1, parseInt(joinDay, 10) || 1))).padStart(2, '0');
+                student.dueDate = `${nextActive.year}-${String(nextActive.monthIdx + 1).padStart(2, '0')}-${clampedDay}`;
+
+                // Keep student's overall paidAmount aligned with active cycle
+                const curNextRec = student.monthlyPayments[nextActive.key];
+                student.paidAmount = (curNextRec && curNextRec.status === 'paid') ? Number(curNextRec.amount || student.feeAmount || 0) : 0;
+
+                if (amount > 0 && typeof logUnifiedAutoHistoryEntry === 'function') {
+                    logUnifiedAutoHistoryEntry({
+                        section: 'udhar',
+                        type: 'income',
+                        amount,
+                        category: 'Education',
+                        mode: note.toLowerCase().includes('cash') ? 'Cash' : 'UPI',
+                        sourceRefId: `${student.id}_${mKey}`,
+                        note: `[${calModalMode === 'coaching' ? 'Coaching' : 'Library'} Fee - ${student.name}] ${monthLabel}${note ? ` (${note})` : ''}`,
+                        dedupeKey: `stu_cal_${student.id}_${mKey}`,
+                        notifyOnDuplicate: false,
+                        silentSuccess: true
+                    });
+                }
+
+                // Auto-advance the calendar selection to the next active month
+                calSelectedYear = nextActive.year;
+                calSelectedMonthIdx = nextActive.monthIdx;
+
+                saveState();
+                render();
+                renderStudentCalendarModal();
+                showToast(`Marked ${monthLabel} Paid (₹${amount.toLocaleString('en-IN')}) • Next active: ${nextActive.label}`);
+            }
+
+            function unmarkCalendarMonthUnpaid() {
+                const student = getStudentByModeAndId(calModalMode, calModalStudentId);
+                if (!student || !student.monthlyPayments) return;
+                const mKey = getMonthKey(calSelectedYear, calSelectedMonthIdx);
+                const monthLabel = `${MONTH_NAMES_FULL[calSelectedMonthIdx]} ${calSelectedYear}`;
+                delete student.monthlyPayments[mKey];
+
+                const nextActive = computeNextActiveMonthForStudent(student, calSelectedYear);
+                const joinDay = (student.joiningDate && student.joiningDate.length === 10) ? student.joiningDate.slice(8, 10) : '01';
+                const maxDayInNextMonth = new Date(nextActive.year, nextActive.monthIdx + 1, 0).getDate();
+                const clampedDay = String(Math.min(maxDayInNextMonth, Math.max(1, parseInt(joinDay, 10) || 1))).padStart(2, '0');
+                student.dueDate = `${nextActive.year}-${String(nextActive.monthIdx + 1).padStart(2, '0')}-${clampedDay}`;
+                student.paidAmount = 0;
+
+                saveState();
+                render();
+                renderStudentCalendarModal();
+                showToast(`Reset ${monthLabel} to Unpaid`);
             }
 
             function addDaysIso(baseDateStr, daysToAdd = 30) {
@@ -22281,18 +22653,22 @@ ${JSON.stringify(liveSnapshot)}`;
                             ${students.length ? students.map(s => {
                                 const due = Math.max(0, (Number(s.feeAmount) || 0) - (Number(s.paidAmount) || 0));
                                 const urg = computeUrgencyMeta(s.dueDate, due);
+                                const nextMonthInfo = computeNextActiveMonthForStudent(s);
+                                const paidMonthsTotal = Object.values(s.monthlyPayments || {}).filter(x => x && x.status === 'paid').length;
                                 return `
-                                    <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div onclick="NeoKhataUdharModesAddon.openStudentCalendarModal('library', '${s.id}')" class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                         <div class="min-w-0">
                                             <div class="flex items-center gap-1.5 flex-wrap">
                                                 <span class="font-black text-neutral-900 dark:text-white">${s.name}</span>
                                                 <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[9px] font-black">${s.seatType}${s.seatNo ? ` • Seat ${s.seatNo}` : ''}</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[9px] font-black">${paidMonthsTotal} Mos Paid • Next: ${nextMonthInfo.label}</span>
                                                 <span class="px-2 py-0.5 rounded-full text-[9px] font-black ${urg.badgeClass}">${urg.badge} (${urg.timeText})</span>
                                             </div>
-                                            <div class="text-[10px] text-neutral-500 mt-0.5">Joined: ${s.joiningDate || '-'} • Next Due: <strong>${s.dueDate || '-'}</strong> • Fee: ₹${s.feeAmount} (Paid: ₹${s.paidAmount})</div>
+                                            <div class="text-[10px] text-neutral-500 mt-0.5">Joined: ${s.joiningDate || '-'} • Next Due: <strong>${s.dueDate || '-'}</strong> • Fee: ₹${s.feeAmount} <span class="text-indigo-600 font-bold">(Tap for 12-Month Calendar)</span></div>
                                         </div>
-                                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                                        <div onclick="event.stopPropagation()" class="flex items-center gap-1.5 flex-shrink-0">
                                             <span class="font-black text-xs ${due > 0 ? 'text-rose-600' : 'text-emerald-600'} mr-1">${due > 0 ? `Due ₹${due}` : 'Paid ✓'}</span>
+                                            <button type="button" onclick="NeoKhataUdharModesAddon.openStudentCalendarModal('library', '${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] flex items-center gap-1"><i class="fa-solid fa-calendar-days"></i> 12M</button>
                                             ${due > 0 ? `<button type="button" onclick="NeoKhataUdharModesAddon.markLibraryStudentPaid('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-black text-[10px]">Collect</button>` : ''}
                                             <button type="button" onclick="NeoKhataUdharModesAddon.editLibraryStudent('${s.id}')" class="p-1.5 rounded-lg bg-primary-500/10 text-primary-600"><i class="fa-solid fa-pen"></i></button>
                                             <button type="button" onclick="NeoKhataUdharModesAddon.deleteLibraryStudent('${s.id}')" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-600"><i class="fa-solid fa-trash"></i></button>
@@ -22412,18 +22788,22 @@ ${JSON.stringify(liveSnapshot)}`;
                             ${students.length ? students.map(s => {
                                 const due = Math.max(0, (Number(s.feeAmount) || 0) - (Number(s.paidAmount) || 0));
                                 const urg = computeUrgencyMeta(s.dueDate, due);
+                                const nextMonthInfo = computeNextActiveMonthForStudent(s);
+                                const paidMonthsTotal = Object.values(s.monthlyPayments || {}).filter(x => x && x.status === 'paid').length;
                                 return `
-                                    <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div onclick="NeoKhataUdharModesAddon.openStudentCalendarModal('coaching', '${s.id}')" class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-amber-500 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                         <div class="min-w-0">
                                             <div class="flex items-center gap-1.5 flex-wrap">
                                                 <span class="font-black text-neutral-900 dark:text-white">${s.name}</span>
                                                 <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[9px] font-black">${s.batch}</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[9px] font-black">${paidMonthsTotal} Mos Paid • Next: ${nextMonthInfo.label}</span>
                                                 <span class="px-2 py-0.5 rounded-full text-[9px] font-black ${urg.badgeClass}">${urg.badge} (${urg.timeText})</span>
                                             </div>
-                                            <div class="text-[10px] text-neutral-500 mt-0.5">Joined: ${s.joiningDate || '-'} • Next Due: <strong>${s.dueDate || '-'}</strong> • Fee: ₹${s.feeAmount} (Paid: ₹${s.paidAmount})</div>
+                                            <div class="text-[10px] text-neutral-500 mt-0.5">Joined: ${s.joiningDate || '-'} • Next Due: <strong>${s.dueDate || '-'}</strong> • Fee: ₹${s.feeAmount} <span class="text-amber-600 font-bold">(Tap for 12-Month Calendar)</span></div>
                                         </div>
-                                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                                        <div onclick="event.stopPropagation()" class="flex items-center gap-1.5 flex-shrink-0">
                                             <span class="font-black text-xs ${due > 0 ? 'text-rose-600' : 'text-emerald-600'} mr-1">${due > 0 ? `Due ₹${due}` : 'Paid ✓'}</span>
+                                            <button type="button" onclick="NeoKhataUdharModesAddon.openStudentCalendarModal('coaching', '${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[10px] flex items-center gap-1"><i class="fa-solid fa-calendar-days"></i> 12M</button>
                                             ${due > 0 ? `<button type="button" onclick="NeoKhataUdharModesAddon.markCoachingStudentPaid('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-black text-[10px]">Collect</button>` : ''}
                                             <button type="button" onclick="NeoKhataUdharModesAddon.editCoachingStudent('${s.id}')" class="p-1.5 rounded-lg bg-primary-500/10 text-primary-600"><i class="fa-solid fa-pen"></i></button>
                                             <button type="button" onclick="NeoKhataUdharModesAddon.deleteCoachingStudent('${s.id}')" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-600"><i class="fa-solid fa-trash"></i></button>
@@ -22501,6 +22881,12 @@ ${JSON.stringify(liveSnapshot)}`;
             return {
                 setMode,
                 render,
+                openStudentCalendarModal,
+                closeStudentCalendarModal,
+                shiftCalendarYear,
+                selectCalendarMonthTile,
+                submitCalendarMonthPayment,
+                unmarkCalendarMonthUnpaid,
                 saveLibraryPresets,
                 onLibraryFormInputChange,
                 saveLibraryStudent,
